@@ -48,7 +48,7 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;p
 .btn{display:inline-flex;align-items:center;gap:1rem;background:var(--cta);color:var(--cta-fg);font-family:var(--head);font-weight:700;font-size:clamp(1.05rem,1.3vw,1.22rem);line-height:1.25;text-decoration:none;padding:.55rem 1.9rem .55rem .55rem;border-radius:99px;box-shadow:var(--cta-sh);transition:transform .3s,gap .35s,box-shadow .3s;text-align:start}
 .btn i{order:-1;flex:none;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--cta-fg);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
 .btn i:before{content:"";width:16px;height:16px;background:var(--cta);mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5M11 6l-6 6 6 6'/></svg>") center/contain no-repeat}
-.btn:hover{transform:translateY(-3px);gap:1.4rem}.btn:hover i{transform:rotate(-45deg)}
+.btn:hover{transform:translateY(-3px);gap:1.4rem}.btn:hover i{transform:translateX(-6px)}
 .btn{flex-direction:row-reverse}.btn i{order:0}
 .micro{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;font-size:.95rem;color:var(--muted)}
 .micro li{display:flex;align-items:center;gap:.45rem}
@@ -1150,6 +1150,11 @@ if(tp){const ps=$$('.x-tele p',tp),num=tp.querySelector('.x-tp-n b'),orb=documen
  addEventListener('scroll',upd,{passive:true});upd();
  if(RM){ps.forEach(p=>{p.style.position='static';p.classList.add('lit')});tp.style.height='auto';tp.querySelector('.x-tp-in').style.position='static';tp.querySelector('.x-tele').style.height='auto'}
 }
+/* story path progress */
+const path=document.querySelector('.path');
+if(path){const up=()=>{const r=path.getBoundingClientRect();let k=(innerHeight*.6-r.top)/r.height;path.style.setProperty('--pp',Math.max(0,Math.min(1,k)).toFixed(3))};addEventListener('scroll',up,{passive:true});up()}
+/* 1,000 women dots */
+$$('.ab-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*45))));
 if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
