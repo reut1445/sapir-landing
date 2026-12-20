@@ -613,9 +613,9 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
  .cert-wrap{padding:16px}
 }
 /* ===== hand-drawn illustration style ===== */
-.light .ill{filter:url(#handdrawn)}
-.light .ill path,.light .ill line,.light .ill circle,.light .ill rect,.light .ill ellipse{stroke:#35162F;stroke-width:1.7;vector-effect:non-scaling-stroke}
-.light .ill [class*="f-"]{fill-opacity:.38}
+.light .ill{filter:none;shape-rendering:geometricPrecision}
+.light .ill path,.light .ill line,.light .ill circle,.light .ill rect,.light .ill ellipse{stroke:#35162F;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.light .ill [class*="f-"]{fill-opacity:.7}
 .light .ill .f-bg,.light .ill .f-paper{fill-opacity:1}
 .light .ill .f-plum{fill-opacity:.85}
 .light .ill .dash,.light .ill .stitch{stroke-dasharray:3 6}
@@ -623,7 +623,7 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 .light .ill-c{background:radial-gradient(circle at 38% 34%,#FFEDF5 0 42%,#fff 43%);box-shadow:none;border:1px solid rgba(53,22,47,.08)}
 .light .why-band{--ill-line:#FFF8F0}
 .light .why-band .ill path,.light .why-band .ill circle,.light .why-band .ill ellipse{stroke:#FFF8F0}
-.light .cyc-ring{filter:url(#handdrawn)}
+.light .cyc-ring{filter:none}
 .light .fg .fg-l,.light .fg .fg-ne{filter:none}
 .light .carton .puffs circle{fill:#35162F;fill-opacity:.25}
 .light .sign circle.f-plum{fill-opacity:1}
@@ -847,7 +847,7 @@ html,body{overflow-x:clip!important}
 .hero .n12b{position:relative;display:inline-block;padding:0 .14em;margin:0 .12em}
 .hero .n12b b{position:relative;z-index:1;font-weight:inherit;color:var(--plum)}
 .hero .n12b .burst{position:absolute;z-index:0;left:50%;top:52%;width:1.55em;height:1.55em;translate:-50% -50%;overflow:visible;animation:h_burstIn .9s 1.4s cubic-bezier(.2,1.6,.4,1) both,h_burstSpin 18s 2.3s linear infinite}
-.hero .n12b .burst polygon{fill:var(--sun);stroke:var(--coral);stroke-width:1.6;stroke-linejoin:round;filter:url(#handdrawn)}
+.hero .n12b .burst polygon{fill:var(--sun);stroke:var(--coral);stroke-width:1.6;stroke-linejoin:round}
 @keyframes h_burstIn{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
 @keyframes h_burstSpin{to{rotate:360deg}}
 </style></head><body class="light">
