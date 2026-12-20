@@ -681,6 +681,62 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 /* crisp side phones: no scale/rotate rasterization */
 .tphone.p-side,.tphone.p-side:last-child{transform:translateY(5vh)!important;opacity:1!important;width:clamp(200px,19vw,260px)}
 .tp-col img{image-rendering:auto;transform:translateZ(0);backface-visibility:hidden}
+/* ===== ABOUT v2: cutout breaking out of a brush blob, hand-drawn callouts ===== */
+.ab2{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(40px,6vh,80px)!important}
+.ab2 .sec-head{margin-bottom:clamp(10px,2vh,24px)}
+.ab2-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto}
+.ab2-stage{position:relative;height:min(70vh,640px);aspect-ratio:818/1077;margin:0 auto;max-width:100%}
+.ab2-blob{position:absolute;overflow:visible}
+.ab2-blob.b1{left:8%;right:4%;top:22%;bottom:-2%;width:88%;height:80%}
+.ab2-blob.b1 path{fill:#FF82B2}
+.ab2-blob.b2{left:2%;top:26%;width:94%;height:78%;rotate:-8deg}
+.ab2-blob.b2 path{fill:#FFD76A}
+.ab2-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ab2-body{clip-path:path('M0 0Z');-webkit-mask:linear-gradient(#000,#000);clip-path:ellipse(44% 39% at 52% 62%)}
+.ab2-head{clip-path:polygon(36% 0,88% 0,86% 30%,38% 32%)}
+.ab2-co{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;z-index:3;opacity:0;transform:translateY(10px);transition:opacity .6s .5s,transform .6s .5s}
+.ab2-stage.in .ab2-co{opacity:1;transform:none}
+.ab2-co b{font-family:var(--num);font-size:clamp(2.2rem,3.6vw,3.4rem);color:var(--coral,#E8384F);letter-spacing:-.02em}
+.ab2-co b.w{font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,2.3vw,2.1rem)}
+.ab2-co span{font-family:var(--hand);font-size:clamp(1.2rem,1.6vw,1.55rem);color:var(--plum,#35162F);margin-top:.25em;white-space:nowrap}
+.ab2-co.c1{top:12%;right:-14%}
+.ab2-co.c2{top:44%;left:-18%}
+.ab2-co.c3{bottom:6%;right:-12%}
+.ab2-co.c2{transition-delay:.75s}.ab2-co.c3{transition-delay:1s}
+.ab2-ar{position:absolute;width:clamp(70px,7vw,110px);overflow:visible}
+.ab2-ar path{fill:none;stroke:#35162F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s 1s cubic-bezier(.6,0,.3,1)}
+.ab2-ar .hd{transition-delay:1.7s;transition-duration:.3s}
+.ab2-stage.in .ab2-ar path{stroke-dashoffset:0}
+.ab2-ar.a1{top:100%;right:55%}
+.ab2-ar.a2{top:100%;left:50%}
+.ab2-ar.a3{bottom:100%;right:50%}
+.ab2-txt{text-align:start}
+.ab2-hi{font-family:var(--head);font-weight:700;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.2;margin-bottom:1rem}
+.ab2-hi mark{background:linear-gradient(transparent 55%,#FFD76A 55% 92%,transparent 92%);color:inherit;padding:0 .1em}
+.ab2-lead{font-weight:700;font-size:clamp(1.1rem,1.4vw,1.3rem)!important;margin-bottom:.8rem}
+.ab2-txt>p{font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.7;margin-bottom:.8rem;max-width:52ch}
+.ab2-end{color:#E8384F;font-weight:700;margin-top:1rem}
+@media (max-width:860px){
+ .ab2{min-height:0}
+ .ab2-grid{grid-template-columns:1fr}
+ .ab2-stage{height:auto;width:62vw;margin-top:4vh}
+ .ab2-co.c1{right:-26%}.ab2-co.c2{left:-30%}.ab2-co.c3{right:-24%}
+ .ab2-co b{font-size:1.7rem}.ab2-co span{font-size:1rem}
+ .ab2-ar{width:56px}
+ .ab2-txt{text-align:center}.ab2-txt>p{margin-inline:auto}
+}
+.ab2-body{clip-path:url(#abclip)!important}
+.ab2-txt>p.ab2-hi{font-size:clamp(1.7rem,2.6vw,2.4rem);max-width:none}
+.ab2-txt>p.ab2-lead{font-size:clamp(1.1rem,1.4vw,1.3rem)}
+@media (max-width:860px){
+ .ab2-stage{width:52vw!important}
+ .ab2-co.c1{right:-34%!important;top:8%}.ab2-co.c2{left:-36%!important}.ab2-co.c3{right:-30%!important}
+ .ab2-co b{font-size:1.4rem!important}.ab2-co b.w{font-size:1.15rem!important}.ab2-co span{font-size:.85rem!important}
+ .ab2-ar{width:40px!important}
+}
+.ab2-blob.b1{left:6%!important;top:20%!important;width:90%!important;height:84%!important}
+.ab2-blob.b2{top:24%!important;height:82%!important}
+.ab2-blob.b2{left:-3%!important;top:27%!important;rotate:-12deg!important}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -999,20 +1055,25 @@ html,body{overflow-x:clip!important}
 </section>
 
 <!-- ABOUT -->
-<section class="sec about">
+<section class="sec about ab2">
  <div class="wrap">
-  <div class="sec-head"><h2 class="h2 sp">למה בכלל שתקשיבי לי?</h2><p class="hand-k rv">נעים מאוד, אני ספיר אזולאי,</p></div>
-  <div class="ab-grid">
-   <div class="ab-photo rv"><div class="ab-card"><span class="ab-name" aria-hidden="true">ספיר</span><img src="assets/sapir.webp" alt="ספיר אזולאי"></div><span class="ab-chip">תזונה קלינית · מאמנת כושר</span></div>
-   <div class="ab-txt">
-    <p class="rv ab-lead">אני בעלת תואר בתזונה קלינית ורקע כמאמנת כושר.</p>
-    <div class="ab-facts">
-     <div class="ab-f rv"><svg class="ill cal" viewBox="0 0 120 120" aria-hidden="true"><rect class="f-paper" x="16" y="24" width="88" height="82" rx="12"/><path class="f-coral" d="M16 36 a12 12 0 0 1 12-12 h64 a12 12 0 0 1 12 12 v10 H16Z"/><path d="M40 16 v16 M80 16 v16"/><g class="cal-pg"><path class="f-paper" d="M16 46 H104 V94 a12 12 0 0 1-12 12 H28 a12 12 0 0 1-12-12Z"/></g><text x="60" y="88" text-anchor="middle" class="cal-n">8</text></svg><div><b class="ab-n">8 שנים</b><span>שאני עובדת עם נשים</span></div></div>
-     <div class="ab-f rv"><div class="ab-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b class="ab-n">כ-1,000 נשים</b><span>שליוויתי להוריד את הנפיחות ולרדת במשקל</span></div></div>
-    </div>
+  <div class="sec-head"><h2 class="h2 sp">למה בכלל שתקשיבי לי?</h2></div>
+  <div class="ab2-grid">
+   <div class="ab2-stage rv">
+    <svg class="ab2-blob b2" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M44 38C70 12 122 6 154 28s46 70 30 110-62 58-104 50S16 150 12 110s6-48 32-72z"/></svg>
+    <svg class="ab2-blob b1" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z"/></svg>
+    <img class="ab2-body" src="assets/sapir.webp" alt="ספיר אזולאי">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="abclip" clipPathUnits="objectBoundingBox"><path transform="translate(.06 .2) scale(.0045 .0042)" d="M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z"/><polygon points=".37,0 .9,0 .9,.36 .6,.33 .47,.33 .37,.26"/></clipPath></svg>
+    <div class="ab2-co c1"><b>8</b><span>שנים עם נשים</span><svg class="ab2-ar a1" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M110 10C80 6 50 20 30 52"/><path class="hd" pathLength="1" d="M42 46l-12 8 2-14"/></svg></div>
+    <div class="ab2-co c2"><b>1,000</b><span>נשים ליוויתי</span><svg class="ab2-ar a2" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M10 12c30-4 66 10 84 42"/><path class="hd" pathLength="1" d="M80 50l14 6-1-15"/></svg></div>
+    <div class="ab2-co c3"><b class="w">תואר</b><span>בתזונה קלינית</span><svg class="ab2-ar a3" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M106 60C80 70 52 62 34 34"/><path class="hd" pathLength="1" d="M46 36l-12-4 2 14"/></svg></div>
+   </div>
+   <div class="ab2-txt">
+    <p class="ab2-hi rv">נעים מאוד, אני <mark>ספיר אזולאי,</mark></p>
+    <p class="ab2-lead rv">אני בעלת תואר בתזונה קלינית ורקע כמאמנת כושר.</p>
     <p class="rv">כבר 8 שנים אני עובדת עם נשים, עד כה ליוויתי כ-1,000 נשים להוריד את הנפיחות ולרדת במשקל, תוך כדי שהן אוכלות בחופשיות מה שהן בוחרות, משפרות את הדימוי הגופני שלהן ואת מערכת היחסים שלהן עם אוכל.</p>
-    <blockquote class="ab-q rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg><p>כל התוכניות מבוססות על עקרונות התזונה הטבעית, תוך כדי שאנחנו מאפשרות לעצמנו לשלב מאכלים שבריאים לגוף ועושים טוב לנפש.</p></blockquote>
-    <p class="rv ab-end"><b>את הקורס הזה בניתי כדי לתת לך את הכלים שאני הייתי צריכה אז. כ-1,000 נשים כבר רכשו את הקורס לפנייך!</b></p>
+    <p class="rv">כל התוכניות מבוססות על עקרונות התזונה הטבעית, תוך כדי שאנחנו מאפשרות לעצמנו לשלב מאכלים שבריאים לגוף ועושים טוב לנפש.</p>
+    <p class="ab2-end rv">את הקורס הזה בניתי כדי לתת לך את הכלים שאני הייתי צריכה אז. <b>כ-1,000 נשים כבר רכשו את הקורס לפנייך!</b></p>
    </div>
   </div>
  </div>
