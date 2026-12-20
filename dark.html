@@ -1158,6 +1158,19 @@ html,body{overflow-x:clip!important}
 .hero .n12b .sp{stroke-width:clamp(2.5px,.25vw,4px);stroke-dasharray:1;stroke-dashoffset:1;animation:h_loopDraw .4s 2.1s ease-out forwards}
 @keyframes h_loopDraw{to{stroke-dashoffset:0}}
 @keyframes h_loopRe{0%,70%{stroke-dashoffset:0}85%{stroke-dashoffset:-1}85.01%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.hero .hst{margin-top:3vh!important;min-height:clamp(420px,58vh,700px)!important}
+.hero .hsap{height:100%!important}
+.hero .hfan{inset:3% 0 8%!important}
+.hero .hside.r .hrail{transform:skewY(-5deg)!important}
+.hero .hside.l .hrail{transform:skewY(5deg)!important}
+.hero .hcard{box-shadow:0 30px 60px -28px #000,0 0 0 1px rgba(255,248,240,.2)!important;backface-visibility:hidden}
+.hero .hst:before{background:radial-gradient(18% 55% at 50% 60%,rgba(18,12,16,.8),transparent 70%)!important}
+@media (max-width:820px){.hero .hfan{inset:10% 0 22%!important}
+.hero .hsap{height:100%!important}}
+.hero .hside.r{-webkit-mask:linear-gradient(90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important;mask:linear-gradient(90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important}
+.hero .hside.l{-webkit-mask:linear-gradient(-90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important;mask:linear-gradient(-90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important}
+.hero .hst{margin-top:5vh!important}
+.hero .hst:before{background:radial-gradient(26% 62% at 50% 60%,rgba(18,12,16,.9),transparent 72%)!important}
 </style></head><body class="dark">
 <div class="belt" aria-hidden="true"><b></b></div>
 <section class="hero">
