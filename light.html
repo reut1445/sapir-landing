@@ -636,6 +636,27 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
  .hero .icons svg{width:50%!important;height:50%!important;display:block;margin:auto}
  .hero .t8,.hero .t8s{text-align:center}
 }
+/* iOS: absolutely centre icon svgs inside circles */
+.hero .icons span{position:relative;display:block!important}
+.hero .icons span svg{position:absolute!important;inset:0;margin:auto!important;width:50%!important;height:50%!important}
+.sim-ic span{position:relative;display:block}.sim-ic span svg{position:absolute;inset:0;margin:auto}
+/* mobile: centre content blocks */
+@media (max-width:860px){
+ .hero .A{align-items:center!important;text-align:center}
+ .hero .A h1,.hero .A .pre,.hero .A .sub{text-align:center;margin-inline:auto}
+ .hero .A .act{align-items:center!important;justify-content:center}
+ .hero .logo{margin-inline:auto}
+ .hero .tools8,.hero .women{align-items:center!important;text-align:center}
+ .hero .t8,.hero .w1,.hero .w2,.hero .w3{text-align:center}
+ .hero .avs{justify-content:center}
+ .why-txt,.talk-txt,.ab-txt,.bon,.course .mod .mod-t,.course-head,.offer,.price,.compare .h2{text-align:center}
+ .why-txt .step-n,.mod-n{margin-inline:auto}
+ .why-vis,.talk-vis{justify-items:center}
+ .ab-f{align-items:center;text-align:center}
+ .ab-q{flex-direction:column;align-items:center;text-align:center}
+ .n12{margin-inline:auto}
+ .opener,.sec-head,.stat-wrap{text-align:center}
+}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
