@@ -413,6 +413,15 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){.hg,.balloon,.flapL,.belly,.carton,.ptag,.btn:after,.wrench{animation:none!important}.receipt{clip-path:none}}
 .carton .eye{fill:#35162F!important;stroke:#35162F!important}.carton .m-happy,.carton .m-sad{stroke:#35162F!important}
+/* buttons: arrow on the left (RTL), even padding, constant shine */
+.btn{flex-direction:row!important;padding:.5rem 1.8rem .5rem .5rem;justify-content:center}
+.btn i{order:2!important}
+.btn:after{width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.8s .6s ease-in-out infinite}
+.btn:before{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 rgba(232,56,79,.55);animation:btnPulse 2.8s ease-out infinite}
+@keyframes btnPulse{0%{box-shadow:0 0 0 0 rgba(232,56,79,.5)}70%,100%{box-shadow:0 0 0 14px rgba(232,56,79,0)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.btn i{animation:nudge 2.8s ease-in-out infinite}
+@keyframes nudge{0%,60%,100%{transform:none}75%{transform:translateX(-5px)}}
 
 /* ===== LIGHT (bento) upgrades ===== */
 /* course: modules become a sticky stack of wide cards */
@@ -1196,7 +1205,7 @@ function split(el){
  walk(el);
  if(getComputedStyle(el).display.includes('flex')){const wr=document.createElement('span');while(el.firstChild)wr.appendChild(el.firstChild);el.appendChild(wr)}}
 if(hasG&&!RM){
- $$('h2.big,h2.h2,h2.x-giant,h2.x-h,h2.sp').forEach(h=>{
+ $$('h2.big,h2.h2,h2.x-giant,h2.x-h,h2.sp,h3.x-h3,.x-bridge').forEach(h=>{
   if(h.closest('.hero'))return;h.classList.remove('rv');h.style.opacity=1;h.style.transform='none';split(h);
   const ws=$$('.w>span',h);gsap.set(ws,{yPercent:110});
   ScrollTrigger.create({trigger:h,start:'top 86%',once:true,onEnter:()=>gsap.to(ws,{yPercent:0,duration:1,ease:'expo.out',stagger:.045})});
@@ -1249,6 +1258,29 @@ const path=document.querySelector('.path');
 if(path){const up=()=>{const r=path.getBoundingClientRect();let k=(innerHeight*.6-r.top)/r.height;path.style.setProperty('--pp',Math.max(0,Math.min(1,k)).toFixed(3))};addEventListener('scroll',up,{passive:true});up()}
 /* 1,000 women dots */
 $$('.ab-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*45))));
+
+/* ===== dark v3 ===== */
+$$('.x-flip,.x-proc').forEach(el=>onIn(el,()=>el.classList.add('in'),.3));
+$$('.x-years').forEach(y=>{$$('i',y).forEach((x,i)=>x.style.setProperty('--k',i));onIn(y,()=>$$('i',y).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),200+i*160)))});
+$$('.x-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*14))));
+const deck=document.getElementById('deck');
+if(deck){const cs=$$('.dk',deck),n=cs.length,cnt=document.querySelector('.dcount b');let top=0,tm;
+ const lay=()=>{cs.forEach((c,i)=>{let p=(i-top+n)%n;if(p>n/2)p-=n;const a=Math.abs(p);c.style.setProperty('--p',p);c.style.setProperty('--a',a);c.classList.toggle('top',p===0)});if(cnt)cnt.textContent=top+1};
+ const go=d=>{top=(top+d+n)%n;lay()};
+ const auto=()=>{clearInterval(tm);if(!RM)tm=setInterval(()=>go(1),3200)};
+ document.querySelector('.dnext').addEventListener('click',()=>{go(1);auto()});
+ document.querySelector('.dprev').addEventListener('click',()=>{go(-1);auto()});
+ cs.forEach((c,i)=>c.addEventListener('click',()=>{top=i;lay();auto()}));
+ deck.addEventListener('pointerenter',()=>clearInterval(tm));deck.addEventListener('pointerleave',auto);
+ let sx=null;deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});deck.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(dx<0?-1:1);auto()}sx=null});
+ lay();auto();}
+if(hasG&&!RM){
+ $$('.x-eq').forEach(e=>gsap.from(e.children,{scale:.4,opacity:0,y:40,duration:1,ease:'back.out(1.7)',stagger:.15,scrollTrigger:{trigger:e,start:'top 85%',once:true}}));
+ $$('.x-num').forEach(e=>gsap.from(e,{letterSpacing:'.6em',opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:e,start:'top 90%',once:true}}));
+ $$('.x-hand').forEach(e=>{if(e.closest('.x-ask'))return;gsap.from(e,{clipPath:'inset(0 0 0 100%)',duration:1.4,ease:'power2.inOut',scrollTrigger:{trigger:e,start:'top 88%',once:true}})});
+ $$('.x-fact').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,rotate:i%2?2:-2,duration:1,ease:'expo.out',delay:i*.1,scrollTrigger:{trigger:e,start:'top 88%',once:true}}));
+ $$('.x-out').forEach(e=>gsap.to(e,{yPercent:-18,ease:'none',scrollTrigger:{trigger:e,start:'top bottom',end:'bottom top',scrub:true}}));
+}
 if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
