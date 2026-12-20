@@ -1171,6 +1171,10 @@ html,body{overflow-x:clip!important}
 .hero .hside.l{-webkit-mask:linear-gradient(-90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important;mask:linear-gradient(-90deg,transparent 0,transparent 12%,#000 42%,#000 84%,transparent 100%)!important}
 .hero .hst{margin-top:5vh!important}
 .hero .hst:before{background:radial-gradient(26% 62% at 50% 60%,rgba(18,12,16,.9),transparent 72%)!important}
+.hero .horb{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;animation:h_fade 1s 1.3s forwards}
+.hero .ocard{position:absolute;left:50%;top:58%;width:clamp(190px,17vw,300px);aspect-ratio:4/5;margin:calc(clamp(190px,17vw,300px) * -.625) 0 0 calc(clamp(190px,17vw,300px) * -.5);border-radius:16px;overflow:hidden;background:#EFE7E1;box-shadow:0 30px 60px -28px #000,0 0 0 1px rgba(255,248,240,.18);will-change:transform,opacity;opacity:0}
+.hero .ocard img{width:100%;display:block}
+@media (max-width:820px){.hero .ocard{width:150px;margin:-94px 0 0 -75px}}
 </style></head><body class="dark">
 <div class="belt" aria-hidden="true"><b></b></div>
 <section class="hero">
@@ -1184,7 +1188,7 @@ html,body{overflow-x:clip!important}
  <p class="tools"><b>8 כלים פשוטים</b> - את מתחילה ליישם היום ותוך שבועיים את נפטרת מהנפיחות</p>
  </div>
  <div class="hst">
-  <div class="hfan" aria-label="עדויות וואטסאפ"><div class="hside l"><div class="hrail"><div class="htrack"><div class="hcard"><img src="assets/wa5.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa1.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa6.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa3.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa2.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa4.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa5.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa1.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa6.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa3.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa2.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa4.webp" alt="עדות"></div></div></div></div><div class="hside r"><div class="hrail"><div class="htrack"><div class="hcard"><img src="assets/wa4.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa2.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa3.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa6.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa5.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa1.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa4.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa2.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa3.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa6.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa5.webp" alt="עדות"></div><div class="hcard"><img src="assets/wa1.webp" alt="עדות"></div></div></div></div></div>
+  <div class="horb" aria-label="עדויות וואטסאפ"><div class="ocard"><img src="assets/wa1.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa3.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa4.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa6.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp" alt="עדות" loading="eager"></div></div>
   <img class="hsap" src="assets/sapir.webp" alt="ספיר אזולאי">
   <p class="hlbl"><b>כ-1,000 נשים</b> כבר עברו את הקורס · עכשיו תורך</p>
  </div>
@@ -1597,5 +1601,18 @@ if(hasG&&!RM){
 if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 ;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
+;(function(){const st=document.querySelector('.hst'),cs=[...document.querySelectorAll('.ocard')];if(!st||!cs.length)return;
+const N=cs.length,half=Math.ceil(N/2),T=16000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
+function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidth,mob=W<820;
+ const Rx=W/2-cw*(mob?.15:.35),Ry=H*(mob?.18:.32);
+ cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
+  const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
+  const x=side*Rx*sx,y=-Ry*(1-Math.cos(th));
+  const sc=.42+.58*Math.min(1,sx*1.1);
+  const op=p<.2?0:p<.42?(p-.2)/.22:p>.9?Math.max(0,(1-p)/.1):1;
+  c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*6*sx).toFixed(2)}deg)`;
+  c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(sx*10)});
+ if(!red)requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
 </script>
 </body></html>

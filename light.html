@@ -1356,5 +1356,18 @@ if(hasG&&!RM){
 if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 ;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
+;(function(){const st=document.querySelector('.hst'),cs=[...document.querySelectorAll('.ocard')];if(!st||!cs.length)return;
+const N=cs.length,half=Math.ceil(N/2),T=16000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
+function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidth,mob=W<820;
+ const Rx=W/2-cw*(mob?.15:.35),Ry=H*(mob?.18:.32);
+ cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
+  const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
+  const x=side*Rx*sx,y=-Ry*(1-Math.cos(th));
+  const sc=.42+.58*Math.min(1,sx*1.1);
+  const op=p<.2?0:p<.42?(p-.2)/.22:p>.9?Math.max(0,(1-p)/.1):1;
+  c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*6*sx).toFixed(2)}deg)`;
+  c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(sx*10)});
+ if(!red)requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
 </script>
 </body></html>
