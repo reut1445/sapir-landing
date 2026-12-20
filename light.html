@@ -612,6 +612,30 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
  .live-plan,.live-check{height:270px}
  .cert-wrap{padding:16px}
 }
+/* ===== hand-drawn illustration style ===== */
+.light .ill{filter:url(#handdrawn)}
+.light .ill path,.light .ill line,.light .ill circle,.light .ill rect,.light .ill ellipse{stroke:#35162F;stroke-width:1.7;vector-effect:non-scaling-stroke}
+.light .ill [class*="f-"]{fill-opacity:.38}
+.light .ill .f-bg,.light .ill .f-paper{fill-opacity:1}
+.light .ill .f-plum{fill-opacity:.85}
+.light .ill .dash,.light .ill .stitch{stroke-dasharray:3 6}
+.light .ill .shine{stroke:#fff;stroke-width:3}
+.light .ill-c{background:radial-gradient(circle at 38% 34%,#FFEDF5 0 42%,#fff 43%);box-shadow:none;border:1px solid rgba(53,22,47,.08)}
+.light .why-band{--ill-line:#FFF8F0}
+.light .why-band .ill path,.light .why-band .ill circle,.light .why-band .ill ellipse{stroke:#FFF8F0}
+.light .cyc-ring{filter:url(#handdrawn)}
+.light .fg .fg-l,.light .fg .fg-ne{filter:none}
+.light .carton .puffs circle{fill:#35162F;fill-opacity:.25}
+.light .sign circle.f-plum{fill-opacity:1}
+/* hero icons: thinner, centred */
+.hero .icons svg *{stroke-width:1.3!important}
+@media (max-width:860px){
+ .hero .tools8{align-items:stretch}
+ .hero .icons{grid-template-columns:repeat(4,1fr)!important;gap:10px!important;width:100%;max-width:320px;margin:0 auto}
+ .hero .icons span{width:100%;height:auto;aspect-ratio:1}
+ .hero .icons svg{width:50%!important;height:50%!important;display:block;margin:auto}
+ .hero .t8,.hero .t8s{text-align:center}
+}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -812,6 +836,7 @@ html,body{overflow-x:clip!important}
  <div class="t D"><div class="women"><div class="avs"><i style="--c:#E8384F">א</i><i style="--c:#FFD76A">ב</i><i style="--c:#35162F">ל</i><i style="--c:#FFF8F0">נ</i><i style="--c:#C27D14">ש</i><i style="--c:#E8384F">ת</i><i class="more">+</i></div><p class="w1">כ-1,000 נשים</p><p class="w2">כבר עברו את הקורס</p><p class="w3">עכשיו תורך</p></div></div>
  <div class="t B" id="B"><div class="ring"></div><div class="sunc"></div><img src="assets/sapir.webp" alt="ספיר"><span class="tag">ככה אני נפטרתי מהנפיחות<svg class="tag-ar" viewBox="0 0 60 60" aria-hidden="true"><path d="M40 4c6 14 2 30-20 40"/><path d="M14 36l6 8 9-3"/></svg></span></div>
 </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="handdrawn"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></svg>
 <!-- PAIN -->
 <section class="sec pain" id="pain">
  <div class="wrap">
@@ -865,7 +890,7 @@ html,body{overflow-x:clip!important}
   <div class="talk">
    <div class="talk-row rv"><div class="talk-vis"><svg class="ill sign" viewBox="0 0 240 240" aria-hidden="true"><path d="M120 40 V226"/><path d="M90 226 H150"/><g class="sg sg1"><path class="f-coral" d="M120 52 H196 L212 68 L196 84 H120Z"/></g><g class="sg sg2"><path class="f-sun" d="M120 94 H44 L28 110 L44 126 H120Z"/></g><g class="sg sg3"><path class="f-pink" d="M120 136 H184 L200 152 L184 168 H120Z"/></g><circle class="f-plum" cx="120" cy="34" r="8"/></svg></div><div class="talk-txt"><p class="talk-k">מה זה אומר?</p><p>רוב היועצים והמאמרים באינטרנט נותנים לך תשובות ״חד משמעיות״ לאיזו מאכלים את צריכה להימנע, או מה את צריכה ולא צריכה לעשות.</p><p><b>אבל גם כשאת כבר פועלת ככה - זה לא באמת עובד.</b></p></div></div>
    <div class="talk-q rv"><p class="talk-k">תני לי לשאול אותך משהו</p><p class="qq">האם יועץ תעסוקתי יכול לייעץ לכולם להיות רופאים כי זה מקצוע שמכניס הרבה כסף?</p><p class="no">לא, נכון?</p><p class="qa">אולי רפואה לא מעניינת חלק מהאנשים<br>אולי מה שהמקצוע מציע לא מתאים לכולם<br>כנראה שלחלק זה יעבוד כי זה יתאים להם<br>אבל זה ממש לא יכול להיות עצה כללית שכולם מקבלים.</p></div>
-   <div class="talk-row rev rv dairy2"><div class="talk-vis"><svg class="carton ill" viewBox="0 0 160 220" aria-hidden="true"><path class="f-paper" d="M40 60 L80 30 L120 60 L120 206 L40 206Z"/><path class="f-coral" d="M80 30 L120 60 L120 206 L100 206 L100 66Z" opacity=".25"/><path class="f-pink" d="M40 60 L80 30 L120 60 L80 86Z"/><path d="M80 18 v12"/><circle class="eye" cx="66" cy="122" r="4"/><circle class="eye" cx="96" cy="122" r="4"/><path class="m-happy" d="M64 146 q16 16 34 0"/><path class="m-sad" d="M62 152 q6-8 12 0 q6 8 12 0 q6-8 12 0"/><g class="puffs"><circle cx="138" cy="96" r="7"/><circle cx="148" cy="76" r="4.5"/><circle cx="22" cy="112" r="6"/></g></svg></div><div class="talk-txt"><p class="talk-k big-k">אז למה בעצות לגוף אנחנו מקבלות את זה שיש ״מאכלים שמנפחים את כולן״</p><p>מערכת העיקול שלנו עוברת עם השנים שינויים.</p><p><span class="ok">יש תקופות שנאכל מוצרי חלב וזה יעבור חלק.</span><br><span class="bad">ויש תקופות שנאכל מוצרי חלב, והבטן תתנפח, תכאב, ותהיה מלאה בגזים…</span></p><p>מן תחושת אי נוחות כזו בתוך הגוף של עצמך. וזה לא רק עם מוצרי חלב, זה יכול להיות נכון להרבה מאכלים אחרים.</p></div></div>
+   <div class="talk-row rev rv dairy2"><div class="talk-vis"><svg class="carton ill" viewBox="0 0 160 220" aria-hidden="true"><path class="f-paper" d="M40 60 L80 30 L120 60 L120 206 L40 206Z"/><path class="f-coral" d="M80 30 L120 60 L120 206 L100 206 L100 66Z" opacity=".25"/><path class="f-pink" d="M40 60 L80 30 L120 60 L80 86Z"/><path d="M80 18 v12"/><g class="puffs"><circle cx="138" cy="96" r="7"/><circle cx="148" cy="76" r="4.5"/><circle cx="22" cy="112" r="6"/></g></svg></div><div class="talk-txt"><p class="talk-k big-k">אז למה בעצות לגוף אנחנו מקבלות את זה שיש ״מאכלים שמנפחים את כולן״</p><p>מערכת העיקול שלנו עוברת עם השנים שינויים.</p><p><span class="ok">יש תקופות שנאכל מוצרי חלב וזה יעבור חלק.</span><br><span class="bad">ויש תקופות שנאכל מוצרי חלב, והבטן תתנפח, תכאב, ותהיה מלאה בגזים…</span></p><p>מן תחושת אי נוחות כזו בתוך הגוף של עצמך. וזה לא רק עם מוצרי חלב, זה יכול להיות נכון להרבה מאכלים אחרים.</p></div></div>
   </div>
   <div class="secret rv"><svg class="wave-listen" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path id="wl"/></svg>
    <h2 class="big">הסוד - הוא להקשיב לגוף, להבין מה הם המאכלים שמנפחים <span class="acc">אישית אותך</span> בתקופה הזו, ולהבין איך לפעול איתם בצורה חכמה ובריאה! וזה בדיוק מה שאנחנו עושות בקורס שלי!</h2>
