@@ -1205,15 +1205,15 @@ function split(el){
  walk(el);
  if(getComputedStyle(el).display.includes('flex')){const wr=document.createElement('span');while(el.firstChild)wr.appendChild(el.firstChild);el.appendChild(wr)}}
 if(hasG&&!RM){
- $$('h2.big,h2.h2,h2.x-giant,h2.x-h,h2.sp,h3.x-h3,.x-bridge').forEach(h=>{
+ $$('h2.big,h2.h2,h2.x-giant,h2.x-h,h2.sp,h3.x-h3').forEach(h=>{
   if(h.closest('.hero'))return;h.classList.remove('rv');h.style.opacity=1;h.style.transform='none';split(h);
   const ws=$$('.w>span',h);gsap.set(ws,{yPercent:110});
-  ScrollTrigger.create({trigger:h,start:'top 86%',once:true,onEnter:()=>gsap.to(ws,{yPercent:0,duration:1,ease:'expo.out',stagger:.045})});
+  if(document.body.classList.contains('dark'))gsap.to(ws,{yPercent:0,ease:'none',stagger:.08,scrollTrigger:{trigger:h,start:'top 98%',end:'top 70%',scrub:.3}});else ScrollTrigger.create({trigger:h,start:'top 86%',once:true,onEnter:()=>gsap.to(ws,{yPercent:0,duration:1,ease:'expo.out',stagger:.045})});
  });
 }
 
 /* reveal helper (uses existing .in class or own observer) */
-function onIn(el,fn,th=.35){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(el);o.disconnect()}}),{threshold:th});o.observe(el)}
+function onIn(el,fn,th=.35){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(el);o.disconnect()}}),{threshold:0,rootMargin:'0px 0px 10% 0px'});o.observe(el)}
 
 /* lesson sims */
 $$('.sim').forEach((s,k)=>{s.style.setProperty('--pr',['25%','58%','92%'][k%3]);onIn(s,()=>{s.classList.add('in');
@@ -1259,6 +1259,14 @@ if(path){const up=()=>{const r=path.getBoundingClientRect();let k=(innerHeight*.
 /* 1,000 women dots */
 $$('.ab-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*45))));
 
+
+/* dark: every reveal follows the scroll (no waiting, no empty screens) */
+if(hasG&&!RM&&document.body.classList.contains('dark')){
+ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;el.classList.remove('rv');el.style.transition='none';
+  gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:el,start:'top 102%',end:'top 78%',scrub:.25}})});
+ $$('.x-61').forEach(e=>e.classList.add('in'));
+ $$('.x-strike').forEach(e=>ScrollTrigger.create({trigger:e,start:'top 92%',onEnter:()=>e.classList.add('in')}));
+}
 /* ===== dark v3 ===== */
 $$('.x-flip,.x-proc').forEach(el=>onIn(el,()=>el.classList.add('in'),.3));
 $$('.x-years').forEach(y=>{$$('i',y).forEach((x,i)=>x.style.setProperty('--k',i));onIn(y,()=>$$('i',y).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),200+i*160)))});
@@ -1275,13 +1283,14 @@ if(deck){const cs=$$('.dk',deck),n=cs.length,cnt=document.querySelector('.dcount
  let sx=null;deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});deck.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(dx<0?-1:1);auto()}sx=null});
  lay();auto();}
 if(hasG&&!RM){
- $$('.x-eq').forEach(e=>gsap.from(e.children,{scale:.4,opacity:0,y:40,duration:1,ease:'back.out(1.7)',stagger:.15,scrollTrigger:{trigger:e,start:'top 85%',once:true}}));
- $$('.x-num').forEach(e=>gsap.from(e,{letterSpacing:'.6em',opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:e,start:'top 90%',once:true}}));
- $$('.x-hand').forEach(e=>{if(e.closest('.x-ask'))return;gsap.from(e,{clipPath:'inset(0 0 0 100%)',duration:1.4,ease:'power2.inOut',scrollTrigger:{trigger:e,start:'top 88%',once:true}})});
- $$('.x-fact').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,rotate:i%2?2:-2,duration:1,ease:'expo.out',delay:i*.1,scrollTrigger:{trigger:e,start:'top 88%',once:true}}));
+ $$('.x-eq').forEach(e=>gsap.from(e.children,{scale:.5,opacity:0,y:40,ease:'none',stagger:.15,scrollTrigger:{trigger:e,start:'top 100%',end:'top 70%',scrub:.3}}));
+ $$('.x-num').forEach(e=>gsap.from(e,{letterSpacing:'.6em',opacity:0,ease:'none',scrollTrigger:{trigger:e,start:'top 100%',end:'top 80%',scrub:.3}}));
+ $$('.x-hand').forEach(e=>{if(e.closest('.x-ask'))return;gsap.from(e,{clipPath:'inset(0 0 0 100%)',ease:'none',scrollTrigger:{trigger:e,start:'top 98%',end:'top 72%',scrub:.3}})});
+ $$('.x-fact').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,rotate:i%2?2:-2,ease:'none',scrollTrigger:{trigger:e,start:'top 102%',end:'top 78%',scrub:.3}}));
  $$('.x-out').forEach(e=>gsap.to(e,{yPercent:-18,ease:'none',scrollTrigger:{trigger:e,start:'top bottom',end:'bottom top',scrub:true}}));
 }
 if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
 </script>
 </body></html>
