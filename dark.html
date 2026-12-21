@@ -706,7 +706,7 @@ p.x-center{width:100%;max-width:none!important;text-align:center;display:block!i
 .x-band .g{display:flex;align-items:center;flex:none}
 .x-band span{padding:0 1.6rem}
 .x-band span:after{content:none!important}
-.x-band .mk{display:block;width:1.9rem;height:2.4rem;background:url(assets/mark-dark.svg?v=4) center/contain no-repeat;flex:none}
+.x-band .mk{display:block;width:1.9rem;height:2.4rem;background:url(assets/mark-dark.svg?v=5) center/contain no-repeat;flex:none}
 @keyframes xb2{to{transform:translateX(50%)}}
 /* WHY flow */
 .x-eq{display:flex;align-items:center;gap:clamp(16px,3vw,40px);font-family:Futurism;font-weight:700;font-size:clamp(2.6rem,7vw,6.4rem);line-height:1;margin:2vh 0 4vh}
@@ -992,7 +992,7 @@ p.x-center{width:100%;max-width:none!important;text-align:center;display:block!i
 .x-cert:before,.x-cert:after{content:"";position:absolute;pointer-events:none;border:1.5px solid #C27D14;border-radius:3px}
 .x-cert:before{inset:14px}
 .x-cert:after{inset:20px;border-width:1px;border-color:rgba(194,125,20,.45)}
-.x-cert .wm{position:absolute;inset:0;background:url(assets/mark.svg?v=4) center 46%/38% no-repeat;opacity:.05;pointer-events:none}
+.x-cert .wm{position:absolute;inset:0;background:url(assets/mark.svg?v=5) center 46%/38% no-repeat;opacity:.05;pointer-events:none}
 .x-cert .cn{position:absolute;width:clamp(36px,4vw,56px);height:auto}
 .x-cert .c1{top:28px;right:28px;transform:scaleX(-1)}.x-cert .c2{top:28px;left:28px}
 .x-cert .c3{bottom:28px;right:28px;transform:scale(-1)}.x-cert .c4{bottom:28px;left:28px;transform:scaleY(-1)}
@@ -1088,6 +1088,57 @@ p.x-center{width:100%;max-width:none!important;text-align:center;display:block!i
  .x-deck{width:88vw!important}
  .dk:not(.top){opacity:0!important;pointer-events:none}
 }
+
+/* pain story v3: plain scroll (no pin), ring sticks beside text on desktop */
+.x-pl{height:auto!important;padding:4vh 0 10vh}
+.x-pl-in{position:static!important;height:auto!important;align-items:start!important}
+.x-pviz{position:sticky;top:calc(50vh - var(--W)/2)}
+.x-pbox{height:auto!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important;padding-top:0!important;display:block}
+.x-pstack{transform:none!important}
+.x-pstack p{font-size:clamp(1.1rem,1.5vw,1.45rem)!important;margin-bottom:1.6em!important;line-height:1.6}
+.x-pstack p.on{opacity:.55}
+.x-pstack p.now{opacity:1}
+@media (max-width:860px){
+ .x-pviz{display:none}
+ .x-pl-in{display:block!important;padding-top:0!important}
+ .x-pstack p{font-size:1.08rem!important;margin-bottom:1.2em!important}
+ .x-pstack p.on{opacity:1}
+}
+/* tighter vertical rhythm (Reut: gaps too big) */
+.x-ch{padding:clamp(56px,9vh,110px) 0}
+.x-why{padding-top:clamp(24px,4vh,48px)!important}
+.x-band{margin:0 -5vw 7vh!important}
+@media (max-width:860px){.x-ch{padding:clamp(44px,7vh,80px) 0}}
+
+/* bridge -> next chapter: neon cord drawn by scroll */
+.x-bridge{margin-bottom:0!important}
+.x-cord{position:relative;width:60px;height:clamp(110px,18vh,190px);margin:3vh auto 0}
+.x-cord svg{width:100%;height:100%;overflow:visible}
+.x-cord path{fill:none;stroke-linecap:round}
+.x-cord .cg{stroke:rgba(255,248,240,.1);stroke-width:2;stroke-dasharray:.02 .03}
+.x-cord .cl{stroke:#E8384F;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--cp,0));filter:drop-shadow(0 0 6px rgba(232,56,79,.9))}
+.x-cord i{position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#FFD76A;box-shadow:0 0 18px #FFD76A;opacity:var(--cp,0)}
+.x-why{padding-bottom:0!important}
+.x-sol{padding-top:2vh!important}
+/* spacing pass (Reut 2026-12-21): cap all big vertical gaps */
+.x-h3{margin:5vh 0 3vh}
+.x-quote,.x-why .x-quote{margin-block:6vh!important}
+.x-bridge{margin-top:5vh}
+.x-dairy{margin-top:5vh}
+.x-secret{padding:clamp(56px,10vh,120px) 0}
+.x-fan-sec{padding:3vh 0 6vh!important}
+.x-row{margin-bottom:6vh}
+.x-cinema,.x-sum{margin-top:6vh}
+.x-sum{padding-top:4vh}
+.x-neonbox{margin:6vh 0}
+.x-facts{margin:5vh auto 4vh}
+.x-price .x-neonbox{margin:6vh auto 3vh}
+.x-then{padding-block:clamp(40px,6vh,80px)!important}
+.x-pl{padding:2vh 0 4vh!important}
+.x-pstack p{margin-bottom:1.1em!important}
+.x-bulb{margin:3vh auto 1vh}
+.ctabox{margin-top:4vh}
+@media (max-width:860px){.x-ab-card{margin:4vh auto 0!important}.x-h3{margin:4vh 0 2vh}.x-quote,.x-why .x-quote{margin-block:4vh!important}.x-row{margin-bottom:4vh}}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -1261,8 +1312,8 @@ html,body{overflow-x:clip!important}
  <p class="tools"><b>8 כלים פשוטים</b> - את מתחילה ליישם היום ותוך שבועיים את נפטרת מהנפיחות</p>
  </div>
  <div class="hst">
-  <div class="horb" aria-label="עדויות וואטסאפ"><div class="ocard"><img src="assets/wa1.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa3.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa4.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa6.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=4" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=4" alt="עדות" loading="eager"></div></div>
-  <img class="hsap" src="assets/sapir-blazer.webp?v=4" alt="ספיר אזולאי">
+  <div class="horb" aria-label="עדויות וואטסאפ"><div class="ocard"><img src="assets/wa1.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa3.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa4.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa6.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=5" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=5" alt="עדות" loading="eager"></div></div>
+  <img class="hsap" src="assets/sapir-blazer.webp?v=5" alt="ספיר אזולאי">
   <p class="hlbl"><b>כ-1,000 נשים</b> כבר עברו את הקורס · עכשיו תורך</p>
  </div>
 </section>
@@ -1307,7 +1358,7 @@ html,body{overflow-x:clip!important}
 <section class="x-ch x-then">
  <div class="x-wrap x-c">
   <p class="x-state sm rv">הייתי במשקל תקין, <span class="hl">אבל סבלתי כמעט כל יום מבטן נפוחה.</span></p>
-  <div class="x-tn rv"><figure class="tn t1"><img src="assets/ph-before.webp?v=4" alt="ספיר עם בטן נפוחה"><figcaption>אז</figcaption></figure><figure class="tn t2"><img src="assets/ph-after.webp?v=4" alt="ספיר היום"><figcaption>היום</figcaption></figure></div>
+  <div class="x-tn rv"><figure class="tn t1"><img src="assets/ph-before.webp?v=5" alt="ספיר עם בטן נפוחה"><figcaption>אז</figcaption></figure><figure class="tn t2"><img src="assets/ph-after.webp?v=5" alt="ספיר היום"><figcaption>היום</figcaption></figure></div>
  </div>
 </section>
 
@@ -1337,6 +1388,7 @@ html,body{overflow-x:clip!important}
   <p class="x-hand rv">ואף אחד לא הסביר לך איך זה עובד.</p>
   <div class="x-bulb rv" aria-hidden="true"><svg class="x-neon" viewBox="0 0 120 150"><path class="bl" d="M60 14c-24 0-40 18-40 40 0 16 9 26 16 34 5 6 7 11 7 18h34c0-7 2-12 7-18 7-8 16-18 16-34 0-22-16-40-40-40z"/><path class="bl" d="M45 118h30M48 130h24M54 142h12"/><path class="gl fl" d="M50 92c0-14 6-22 10-30 4 8 10 16 10 30"/><path class="gl ry" d="M60 0v-0M10 20l-8-6M110 20l8-6M2 58h-0M118 58h0"/></svg></div>
   <p class="x-bridge rv">ומה <span class="hl">הפתרון</span> לנפיחות בבטן?</p>
+  <div class="x-cord" aria-hidden="true"><svg viewBox="0 0 60 200" preserveAspectRatio="none"><path class="cg" pathLength="1" d="M30 0C30 40 10 55 10 85S50 120 50 150 30 185 30 200"/><path class="cl" pathLength="1" d="M30 0C30 40 10 55 10 85S50 120 50 150 30 185 30 200"/></svg><i></i></div>
  </div>
 </section>
 
@@ -1370,7 +1422,7 @@ html,body{overflow-x:clip!important}
 <!-- PROOF FAN -->
 <section class="x-ch x-fan-sec">
  <div class="x-wrap x-c"><p class="x-hand rv">ככה זה נשמע אצל מי שכבר הקשיבה לגוף:</p></div>
- <div class="x-flip" aria-label="עדויות וואטסאפ"><div class="fc k1"><div class="fi"><div class="ff"><img src="assets/wa4.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=4" alt=""></div></div></div><div class="fc k2"><div class="fi"><div class="ff"><img src="assets/wa2.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=4" alt=""></div></div></div><div class="fc k3"><div class="fi"><div class="ff"><img src="assets/wa3.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=4" alt=""></div></div></div><div class="fc k4"><div class="fi"><div class="ff"><img src="assets/wa6.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=4" alt=""></div></div></div><div class="fc k5"><div class="fi"><div class="ff"><img src="assets/wa5.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=4" alt=""></div></div></div></div>
+ <div class="x-flip" aria-label="עדויות וואטסאפ"><div class="fc k1"><div class="fi"><div class="ff"><img src="assets/wa4.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=5" alt=""></div></div></div><div class="fc k2"><div class="fi"><div class="ff"><img src="assets/wa2.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=5" alt=""></div></div></div><div class="fc k3"><div class="fi"><div class="ff"><img src="assets/wa3.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=5" alt=""></div></div></div><div class="fc k4"><div class="fi"><div class="ff"><img src="assets/wa6.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=5" alt=""></div></div></div><div class="fc k5"><div class="fi"><div class="ff"><img src="assets/wa5.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="fb"><img src="assets/mark.svg?v=5" alt=""></div></div></div></div>
 </section>
 
 <!-- CH 04 COURSE: horizontal -->
@@ -1381,7 +1433,7 @@ html,body{overflow-x:clip!important}
   <p class="x-hand rv">הנה טעימה ממה שמחכה לך בפנים:</p>
  </div>
  <div class="x-hs"><div class="x-hs-sticky"><div class="x-hs-track">
-  <article class="x-mod"><span class="x-mn">1</span><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 1</b><ul><li class="done"><i></i>שיעור 1</li><li class="now"><i></i>שיעור 2</li><li class=""><i></i>שיעור 3</li><li class=""><i></i>שיעור 4</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-vid"><img src="assets/module1-screen.webp?v=4" alt="צילום מסך ממודול 1"><span class="sim-play"></span><div class="sim-time"><span></span></div></div></div></div></div><div class="base"></div></div><p><b>מודול 1: מבוא לנפיחות בבטן.</b> תלמדי מהי נפיחות, איך היא משפיעה עלינו כנשים, מה הגורמים הנפוצים לה, ומה ההבדל בין נפיחות זמנית לנפיחות קבועה.</p></article>
+  <article class="x-mod"><span class="x-mn">1</span><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 1</b><ul><li class="done"><i></i>שיעור 1</li><li class="now"><i></i>שיעור 2</li><li class=""><i></i>שיעור 3</li><li class=""><i></i>שיעור 4</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-vid"><img src="assets/module1-screen.webp?v=5" alt="צילום מסך ממודול 1"><span class="sim-play"></span><div class="sim-time"><span></span></div></div></div></div></div><div class="base"></div></div><p><b>מודול 1: מבוא לנפיחות בבטן.</b> תלמדי מהי נפיחות, איך היא משפיעה עלינו כנשים, מה הגורמים הנפוצים לה, ומה ההבדל בין נפיחות זמנית לנפיחות קבועה.</p></article>
   <article class="x-mod"><span class="x-mn">2</span><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 2</b><ul><li class="done"><i></i>שיעור 5</li><li class="done"><i></i>שיעור 6</li><li class="now"><i></i>שיעור 7</li><li class=""><i></i>שיעור 8</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-tools"><p>8 כלים</p><div class="sim-ic"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M13 3l8 8-3 3-8-8zM11.5 7.5L3 16l3 3 8.5-8.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M15 3l6 6-3 3-6-6zM12 9l-7 7-1 4 4-1 7-7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M8 3c1.5 4 2.5 6.5 4 9M16 3c-1.5 4-2.5 6.5-4 9M12 12l-4.5 9M12 12l4.5 9"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 1 7-7v7h4M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 15L15 4l4 4L8 19zM7 18l-1.5 1.5M10 15.5l1.5 1.5M13 12.5l1.5 1.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18M10.5 12.5h3v3h-3z"/></svg></span></div><div class="sim-task"><i></i><span>משימה להיום</span></div></div></div></div></div><div class="base"></div></div><p><b>מודול 2: כלים ופרקטיקה ליום-יום, איך מורידים את הנפיחות בתכלס.</b> תלמדי אילו מזונות משפיעים על הנפיחות, ותקבלי 8 כלים מדויקים להורדתה, עם התנסות בסוף כל שיעור.</p></article>
   <article class="x-mod"><span class="x-mn">3</span><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 3</b><ul><li class="done"><i></i>שיעור 9</li><li class="done"><i></i>שיעור 10</li><li class="done"><i></i>שיעור 11</li><li class="now"><i></i>שיעור 12</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-streak"><div class="sim-days"><span><b>1</b></span><span><b>2</b></span><span><b>3</b></span><span><b>4</b></span><span><b>5</b></span><span><b>6</b></span><span><b>7</b></span><span><b>8</b></span><span><b>9</b></span><span><b>10</b></span><span><b>11</b></span><span><b>12</b></span></div><svg class="sim-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 10 C 40 14, 60 30, 90 36 S 150 58, 200 62"/></svg></div></div></div></div><div class="base"></div></div><p><b>מודול 3: איך שומרים על התוצאות לאורך זמן.</b> טכניקות להטמעת הרגלים חדשים ללא תלות בכוח רצון, ושיעורים שיעזרו לך לשמור על בטן לא נפוחה לאורך זמן, ובתכל׳ס, אלו שיעורים שיעזרו לך להתמיד בקלות בכל מה שתבחרי.</p></article>
   <article class="x-mod x-priv"><p class="pv1">התכנית היא לא בקבוצה,<br><b>היא שלך פרטית!</b></p><p class="pv2">ואת יכולה לצפות בה מתי שרק תרצי עם</p><p class="pv3">גישה<br>לכל החיים!</p><svg class="pvline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C60 6 140 4 296 12" pathLength="1"/></svg></article>
@@ -1410,7 +1462,7 @@ html,body{overflow-x:clip!important}
   <h2 class="x-h rv">למה בכלל <span class="hl">שתקשיבי לי?</span></h2>
  </div>
  <div class="x-wrap x-ab">
-  <div class="x-ab-card rv"><span class="x-ab-name" aria-hidden="true">ספיר</span><div class="x-ab-frame ph-f"><img src="assets/ph-stripe.webp?v=4" alt="ספיר אזולאי"></div><p class="x-ab-chip">תזונה קלינית · מאמנת כושר</p></div>
+  <div class="x-ab-card rv"><div class="x-ab-frame ph-f"><img src="assets/ph-stripe.webp?v=5" alt="ספיר אזולאי"></div><p class="x-ab-chip">תזונה קלינית · מאמנת כושר</p></div>
   <div class="x-ab-txt">
    <p class="x-state sm rv">נעים מאוד, אני <span class="hl">ספיר אזולאי,</span></p>
    <p class="x-body rv">אני בעלת תואר בתזונה קלינית ורקע כמאמנת כושר.</p>
@@ -1429,7 +1481,7 @@ html,body{overflow-x:clip!important}
 <!-- TESTI -->
 <section class="x-ch x-testi">
  <div class="x-wrap x-c"><h2 class="x-h rv">מה מספרות <span class="hl">הנשים</span> שרכשו את הקורס?</h2></div>
- <div class="x-deckwrap"><div class="x-deck" id="deck"><div class="dk" style="--i:0"><img src="assets/wa1.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:1"><img src="assets/wa2.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:2"><img src="assets/wa3.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:3"><img src="assets/wa4.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:4"><img src="assets/wa5.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:5"><img src="assets/wa6.webp?v=4" alt="עדות וואטסאפ" loading="lazy"></div></div><div class="x-deck-nav"><button type="button" class="dprev" aria-label="הקודמת"></button><span class="dcount"><b>1</b> / 6</span><button type="button" class="dnext" aria-label="הבאה"></button></div></div>
+ <div class="x-deckwrap"><div class="x-deck" id="deck"><div class="dk" style="--i:0"><img src="assets/wa1.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:1"><img src="assets/wa2.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:2"><img src="assets/wa3.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:3"><img src="assets/wa4.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:4"><img src="assets/wa5.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div><div class="dk" style="--i:5"><img src="assets/wa6.webp?v=5" alt="עדות וואטסאפ" loading="lazy"></div></div><div class="x-deck-nav"><button type="button" class="dprev" aria-label="הקודמת"></button><span class="dcount"><b>1</b> / 6</span><button type="button" class="dnext" aria-label="הבאה"></button></div></div>
  <div class="x-wrap"><div class="ctabox rv"><a class="btn" href="#offer">כן, אני רוצה להפסיק לנחש מה מנפח אותי<i></i></a><ul class="micro"><li>גישה מיידית למייל, תוך 60 שניות מהתשלום</li><li>בלי תפריט ובלי ספירת קלוריות</li></ul></div></div>
 </section>
 
@@ -1454,10 +1506,10 @@ html,body{overflow-x:clip!important}
   <div class="x-ticket rv">
    <div class="x-t-main"><p class="x-t-lbl" aria-hidden="true">✦ ✦ ✦</p><h3>הקורס "לנצח את הנפיחות בבטן"</h3><p class="x-body">12 שיעורים קצרים וממוקדים, 8 כלים מדויקים להורדת הנפיחות, ומשימה קצרצרה אחרי כל שיעור. בקצב שלך, מתי שנוח לך, עם גישה לכל החיים.</p><p class="x-val">שווי: 879 ₪</p>
     <div class="x-t-plus"><p class="x-k">ובנוסף, בלי תוספת תשלום:</p><ul class="ticks"><li>פלאנר שבועי - שווי 89 ₪</li><li>הצ׳קליסט של ספיר - שווי 69 ₪</li></ul></div></div>
-   <div class="x-t-stub"><div class="m-pkg"><div class="p-video"><div class="vframe ph-v"><img src="assets/ph-bowl.webp?v=4" alt=""><i class="play"></i></div></div><div class="p-a4"><b></b><i></i><i></i><i></i><i></i><i></i></div><div class="lap"><div class="scr"><img src="assets/module1-screen.webp?v=4" alt=""></div><div class="base"></div></div><div class="phone"><div class="scrn pl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ptag"><span>שווי 1,386 ₪</span><b>היום ב-247 ₪</b></div></div></div>
+   <div class="x-t-stub"><div class="m-pkg"><div class="p-video"><div class="vframe ph-v"><img src="assets/ph-bowl.webp?v=5" alt=""><i class="play"></i></div></div><div class="p-a4"><b></b><i></i><i></i><i></i><i></i><i></i></div><div class="lap"><div class="scr"><img src="assets/module1-screen.webp?v=5" alt=""></div><div class="base"></div></div><div class="phone"><div class="scrn pl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ptag"><span>שווי 1,386 ₪</span><b>היום ב-247 ₪</b></div></div></div>
   </div>
   <div class="x-cinema rv">
-   <div class="x-screen ph-v"><img src="assets/ph-bowl.webp?v=4" alt="פריים של ספיר מההדרכה"><button class="x-play" type="button" aria-label="נגן"><i></i></button><p class="x-ct">"איך לשמור על החיטוב גם בתקופות לחוצות בחיים, להפחית את הבולמוסים ולצאת ממעגל הדיאטות (לתמיד)״</p></div>
+   <div class="x-screen ph-v"><img src="assets/ph-bowl.webp?v=5" alt="פריים של ספיר מההדרכה"><button class="x-play" type="button" aria-label="נגן"><i></i></button><p class="x-ct">"איך לשמור על החיטוב גם בתקופות לחוצות בחיים, להפחית את הבולמוסים ולצאת ממעגל הדיאטות (לתמיד)״</p></div>
    <div class="x-cin-txt">
     <p class="flag">בונוס מיוחד לימים הקרובים בלבד!</p>
     <h3>הדרכת וידאו מקיפה!</h3>
@@ -1644,20 +1696,13 @@ if(hasG&&!RM){const mods=$$('.course .mod');mods.forEach((m,i)=>{if(i===mods.len
 /* light: pain bento illustrations draw in */
 if(hasG&&!RM){$$('.pb-t .pv').forEach((t,i)=>{gsap.from(t,{scale:.6,rotate:i%2?8:-8,opacity:0,duration:1.1,ease:'back.out(1.8)',scrollTrigger:{trigger:t,start:'top 85%',once:true}})});}
 
-/* dark: pain story, lines pile up and stay */
+/* dark: pain story, normal scroll; lines reveal once and stay, chips build on the sticky ring */
 const pl=document.querySelector('.x-pl');
-if(pl){const ps=$$('.x-pstack p',pl),cs=$$('.x-pviz .chip',pl),stk=pl.querySelector('.x-pstack'),box=pl.querySelector('.x-pbox'),nb=pl.querySelector('.x-pn'),viz=pl.querySelector('.x-pviz');
- let cur=-2;
- const upd=()=>{const r=pl.getBoundingClientRect(),vh=innerHeight;let k=-r.top/(r.height-vh);k=Math.max(0,Math.min(.9999,k));
-  const i=r.top>vh*.3?-1:Math.min(ps.length-1,Math.floor(k*ps.length*1.05));
-  if(i===cur)return;cur=i;
-  ps.forEach((p,j)=>{p.classList.toggle('on',j<=i);p.classList.toggle('now',j===i)});
-  cs.forEach((c,j)=>{c.classList.toggle('on',j<=i);c.classList.toggle('now',j===i)});
-  if(nb)nb.textContent=Math.max(0,i+1);viz.style.setProperty('--pk',((i+1)/ps.length).toFixed(3));
-  let y=0;if(i>=0){const p=ps[i],bh=box.clientHeight,sh=stk.scrollHeight;if(sh>bh)y=Math.max(0,p.offsetTop+p.offsetHeight-bh*.94)}
-  stk.style.transform='translateY('+(-y)+'px)'};
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{cur=-2;upd()});upd();
- if(RM){ps.forEach(p=>p.classList.add('on','now'));cs.forEach(c=>c.classList.add('on'))}
+if(pl){const ps=$$('.x-pstack p',pl),cs=$$('.x-pviz .chip',pl),nb=pl.querySelector('.x-pn'),viz=pl.querySelector('.x-pviz');
+ let mx=-1;const set=()=>{ps.forEach((p,j)=>{p.classList.toggle('on',j<=mx);p.classList.toggle('now',j===mx)});cs.forEach((c,j)=>{c.classList.toggle('on',j<=mx);c.classList.toggle('now',j===mx)});if(nb)nb.textContent=mx+1;viz.style.setProperty('--pk',((mx+1)/ps.length).toFixed(3))};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const j=ps.indexOf(e.target);if(j>mx){mx=j;set()}}})},{rootMargin:'0px 0px -22% 0px'});
+ ps.forEach(p=>io.observe(p));
+ if(RM){mx=ps.length-1;set()}
 }
 /* story path progress */
 const path=document.querySelector('.path');
@@ -1705,13 +1750,15 @@ function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidt
  cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
   const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
   const x=side*Rx*sx,y=-Ry*(1-Math.cos(th));
-  const sc=.55+.45*Math.min(1,sx*1.1);
-  const ss=t=>t*t*(3-2*t),op=p<.18?0:p<.42?ss((p-.18)/.24):p>.7?ss(Math.max(0,(1-p)/.3)):1;
-  c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*3*sx).toFixed(2)}deg)`;c.style.filter=op<.98?'blur('+((1-op)*4).toFixed(1)+'px)':'none';
+  const sc=.72+.28*Math.min(1,sx*1.15);
+  const ss=t=>t*t*(3-2*t),op=p<.14?0:p<.3?ss((p-.14)/.16):p>.7?ss(Math.max(0,(1-p)/.3)):1;
+  c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*3*sx).toFixed(2)}deg)`;c.style.filter='none';
   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(sx*10)});
  if(!red)requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
 
 ;(function(){const fit=()=>{document.querySelectorAll('.btn,.cta').forEach(b=>{b.style.fontSize='';if(innerWidth>860)return;let fs=parseFloat(getComputedStyle(b).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&fs>13&&n<20){fs-=.5;n++;b.style.fontSize=fs+'px'}})};addEventListener('load',fit);addEventListener('resize',fit);fit()})();
+
+;(function(){const c=document.querySelector('.x-cord');if(!c)return;const u=()=>{const r=c.getBoundingClientRect(),vh=innerHeight;let k=(vh*.85-r.top)/(r.height+vh*.25);c.style.setProperty('--cp',Math.max(0,Math.min(1,k)).toFixed(3))};addEventListener('scroll',u,{passive:true});u()})();
 </script>
 </body></html>
