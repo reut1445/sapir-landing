@@ -2051,6 +2051,21 @@ html,body{overflow-x:clip!important}
 }
 @keyframes l2in{0%{opacity:0;transform:scale(.55) translateY(.25em);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.mix .hero h1 .ln:nth-child(2){animation:none;opacity:1}}
+/* mobile hero bottom: chips + stat strip, soft fade */
+.mix .hm-chips,.mix .hm-stats{display:none}
+@media (max-width:820px){
+ .mix .hero{background:radial-gradient(50% 40% at 50% 0%,rgba(255,215,106,.22),transparent 70%),#FFF8F0!important}
+ .mix .hero .sub,.mix .hero .tools,.mix .hero .hlbl{display:none!important}
+ .mix .hm-chips{order:4;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0 14px;margin:22px 0 0}
+ .mix .hm-chips li{position:relative;padding:7px 14px 7px 12px;border-radius:99px;background:#fff;border:1.5px solid rgba(53,22,47,.12);font-weight:700;font-size:.92rem;color:#35162F;white-space:nowrap}
+ .mix .hm-chips li:before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#E8384F;margin-left:7px;vertical-align:.1em}
+ .mix .hero .cta{margin-top:20px!important}
+ .mix .hm-stats{order:6;display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 32px);margin:22px auto 34px;border-radius:18px;background:#fff;box-shadow:0 14px 30px -20px rgba(53,22,47,.35)}
+ .mix .hm-stats div{display:flex;align-items:center;gap:8px;padding:12px 10px;justify-content:center}
+ .mix .hm-stats div+div{border-right:1.5px dashed rgba(53,22,47,.15)}
+ .mix .hm-stats b{font-family:var(--num);font-size:1.9rem;line-height:1;color:#E8384F}
+ .mix .hm-stats span{font-size:.8rem;line-height:1.25;font-weight:600;color:#35162F}
+}
 
 </style></head><body class="light mix">
 <div class="belt" aria-hidden="true"><b></b></div>
@@ -2061,8 +2076,8 @@ html,body{overflow-x:clip!important}
  <p class="pre">לנשים שעשו כבר כל דיאטה, והבטן עדיין נפוחה - <b>עוד דיאטה לא תעזור!</b></p>
  <h1><span class="ln"><span class="w" style="animation-delay:.45s">להוריד</span> <span class="w" style="animation-delay:.53s">את</span> <span class="w g" style="animation-delay:.61s">הנפיחות</span> <span class="w" style="animation-delay:.69s">בבטן</span></span><span class="ln"><span class="w" style="animation-delay:.85s">תוך</span> <span class="n12c" aria-label="12"><span class="cal"><i></i><i></i><b>12</b></span></span> <span class="w" style="animation-delay:.9s">ימים</span></span></h1>
  <p class="sub"><b>בלי רעב, בלי כדורים</b> וכל מיני ״תכשירי פלא״ שלא באמת עובדים <b>ובלי לוותר על אף מאכל.</b></p>
- <a class="btn cta" href="#offer">אני רוצה להוריד את הנפיחות<i></i></a>
- <p class="tools"><b>8 כלים פשוטים</b> - את מתחילה ליישם היום ותוך שבועיים את נפטרת מהנפיחות</p>
+ <ul class="hm-chips" aria-label="בלי"><li>בלי רעב</li><li>בלי כדורים</li><li>בלי לוותר על אף מאכל</li></ul><a class="btn cta" href="#offer">אני רוצה להוריד את הנפיחות<i></i></a>
+ <div class="hm-stats"><div><b>8</b><span>כלים פשוטים<br>ליישום כבר היום</span></div><div><b>1,000</b><span>נשים כבר<br>עברו את הקורס</span></div></div><p class="tools"><b>8 כלים פשוטים</b> - את מתחילה ליישם היום ותוך שבועיים את נפטרת מהנפיחות</p>
  </div>
  <div class="hst">
   <div class="horb" aria-label="עדויות וואטסאפ"><div class="ocard"><img src="assets/wa1.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa3.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa4.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa6.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa2.webp?v=8" alt="עדות" loading="eager"></div><div class="ocard"><img src="assets/wa5.webp?v=8" alt="עדות" loading="eager"></div></div>
