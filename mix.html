@@ -2016,11 +2016,6 @@ html,body{overflow-x:clip!important}
  .mix .hero{--mx:50%;--my:30%}
  .mix .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,215,106,.38),rgba(232,56,79,.10) 45%,transparent 70%);transition:opacity .4s}
  .mix .hero .top,.mix .hero header{position:relative;z-index:2}
- .mix .hx-blob{display:block;position:absolute;z-index:0;border-radius:50%;pointer-events:none;filter:blur(2px);will-change:transform}
- .mix .hx-blob.b1{width:150px;height:150px;left:9%;top:16%;background:radial-gradient(circle at 35% 30%,#FFE39A,#FFD76A 55%,#C27D14);opacity:.85}
- .mix .hx-blob.b2{width:90px;height:90px;right:11%;top:22%;background:radial-gradient(circle at 35% 30%,#FF8A9C,#E8384F 60%,#B81F35);opacity:.8}
- .mix .hx-blob.b3{width:46px;height:46px;left:22%;top:48%;background:radial-gradient(circle at 35% 30%,#7a4a6e,#35162F);opacity:.75}
- .mix .hx-blob.b4{width:60px;height:60px;right:24%;top:50%;background:radial-gradient(circle at 35% 30%,#FFE9B0,#FFD76A);opacity:.9}
  .mix .hero h1 .ln{display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
  .mix .hero .n12c .cal{transition:transform .5s cubic-bezier(.2,1.4,.3,1)}
  .mix .hero .cta{transition:transform .35s cubic-bezier(.2,1.4,.3,1),box-shadow .3s}
@@ -2604,7 +2599,8 @@ function upd(){const vh=innerHeight;items.forEach(it=>{if(it.done>=it.ws.length)
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 
 ;(function(){if(!document.body.classList.contains('mix'))return;const h=document.querySelector('.hero');if(!h||!matchMedia('(min-width:821px) and (hover:hover)').matches)return;
-['b1','b2','b3','b4'].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
+// blobs removed (Reut: generic)
+;[].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
 const bl=[...h.querySelectorAll('.hx-blob')],dp=[38,-26,52,-34],lns=[...h.querySelectorAll('h1 .ln')],cal=h.querySelector('.n12c .cal'),cta=h.querySelector('.cta');
 let tx=0,ty=0,cx=0,cy=0,raf=0;
 function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
