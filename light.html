@@ -1519,5 +1519,8 @@ cs.forEach((c,j)=>c.addEventListener('click',()=>{cur=-1;show(j)}))})();
 
 ;(function(){if(!document.body.classList.contains('mix'))return;const hs=new Set([...document.querySelectorAll('.mk')].map(m=>m.closest('h2,h3,p')||m.parentNode));
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('mk-in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -18% 0px'});hs.forEach(h=>o.observe(h))})();
+
+;(function(){const q=[...document.querySelectorAll('.hqi')];if(!q.length)return;let i=0;q[0].classList.add('on');
+setInterval(()=>{if(getComputedStyle(q[0].parentNode).display==='none')return;const a=q[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),600);i=(i+1)%q.length;q[i].classList.add('on')},3400)})();
 </script>
 </body></html>
