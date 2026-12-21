@@ -1786,7 +1786,8 @@ function upd(){const vh=innerHeight;items.forEach(it=>{if(it.done>=it.ws.length)
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 
 ;(function(){if(!document.body.classList.contains('mix'))return;const h=document.querySelector('.hero');if(!h||!matchMedia('(min-width:821px) and (hover:hover)').matches)return;
-['b1','b2','b3','b4'].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
+// blobs removed (Reut: generic)
+;[].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
 const bl=[...h.querySelectorAll('.hx-blob')],dp=[38,-26,52,-34],lns=[...h.querySelectorAll('h1 .ln')],cal=h.querySelector('.n12c .cal'),cta=h.querySelector('.cta');
 let tx=0,ty=0,cx=0,cy=0,raf=0;
 function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
@@ -1798,5 +1799,8 @@ h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();const x=(
  if(cta){const c=cta.getBoundingClientRect(),dx=e.clientX-(c.left+c.width/2),dy=e.clientY-(c.top+c.height/2),dd=Math.hypot(dx,dy);cta.style.transform=dd<180?`translate(${(dx*.18).toFixed(1)}px,${(dy*.25).toFixed(1)}px)`:''}
  if(!raf)raf=requestAnimationFrame(loop)});
 h.addEventListener('pointerleave',()=>{tx=0;ty=0;if(cta)cta.style.transform='';if(!raf)raf=requestAnimationFrame(loop)})})();
+;(function(){if(!document.body.classList.contains('mix'))return;const h=document.querySelector('.hero .hst'),q=document.querySelector('.hero .hq');if(!h||!q)return;
+function fit(){if(innerWidth>820){h.style.removeProperty('--hsth');return}const items=[...q.querySelectorAll('.hqi')];const ch=Math.max(...items.map(e=>e.offsetHeight))||110;const top=h.getBoundingClientRect().top+scrollY;const v=Math.round(Math.max(190,Math.min(480,innerHeight-top-ch-28)));h.style.setProperty('--hsth',v+'px');q.style.height=ch+'px';h.style.marginBottom=(ch+8)+'px'}
+fit();addEventListener('load',fit);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}});document.fonts&&document.fonts.ready.then(fit)})();
 </script>
 </body></html>
