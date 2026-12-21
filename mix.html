@@ -2112,7 +2112,6 @@ html,body{overflow-x:clip!important}
  .mix .bapair{width:94%;margin-inline:auto}
  .mix .bp figcaption{font-size:1.7rem}
 }
-}
 @media (max-width:860px){
  .mix .path .stop:has(.bapair) .stop-vis{grid-column:1/-1!important;position:relative;z-index:2}
  .mix .path .stop:has(.bapair) .dot{grid-row:2/3!important}
@@ -2452,7 +2451,7 @@ document.querySelectorAll('.facts b').forEach(b=>{const n=b.textContent.replace(
 /* 12 days + belly morph */
 const d12=document.querySelector('.days12');
 if(d12){const days=[...d12.querySelectorAll('.dayrow span')],bp=document.getElementById('bellyPath'),bl=document.getElementById('bellyLine');
- function belly(k){const x=120-k*46,x2=124-k*48,y=74;const d=`M60 10 C 60 60, 62 90, 70 110 C ${x} 130, ${x2} 190, ${y} 214 C 72 230, 70 240, 68 250`;bl.setAttribute('d',d);bp.setAttribute('d',d+' L 20 250 L 20 10Z')}
+ function belly(k){if(!bl||!bp)return;const x=120-k*46,x2=124-k*48,y=74;const d=`M60 10 C 60 60, 62 90, 70 110 C ${x} 130, ${x2} 190, ${y} 214 C 72 230, 70 240, 68 250`;bl.setAttribute('d',d);bp.setAttribute('d',d+' L 20 250 L 20 10Z')}
  function upd(){const r=d12.getBoundingClientRect(),vh=innerHeight;let k=(vh*.85-r.top)/(vh*.7);k=Math.max(0,Math.min(1,k));const n=Math.round(k*12);days.forEach((s,i)=>s.classList.toggle('on',i<n));belly(k)}
  addEventListener('scroll',upd,{passive:true});upd()}
 /* listening wave */
