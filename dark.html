@@ -1767,7 +1767,8 @@ st.querySelectorAll('.s2-g i').forEach((e,k)=>e.style.setProperty('--i',k));
 function show(k){if(k===cur)return;cur=k;st.classList.remove('go');st.dataset.step=k;cs.forEach((c,j)=>{c.classList.toggle('on',j===k);c.classList.toggle('past',j<k)});
  const cd=st.querySelector('.s0-n');if(k===0){const t0=performance.now();(function f(now){if(cur!==0)return;const p=Math.min(1,Math.max(0,(now-t0-200)/2300));cd.textContent=Math.round(60*(1-p));if(p<1)requestAnimationFrame(f)})(t0)}
  void st.offsetWidth;requestAnimationFrame(()=>st.classList.add('go'))}
-function upd(){let k=0;cs.forEach((c,j)=>{const t=parseFloat(getComputedStyle(c).top)||0;if(c.getBoundingClientRect().top<=t+4)k=j});show(k)}
+const mob=matchMedia('(max-width:820px)');
+function upd(){let k=0;if(mob.matches){const r=st.getBoundingClientRect(),pin=st.querySelector('.st-pin'),span=r.height-pin.offsetHeight;const p=Math.max(0,Math.min(.999,(58-r.top)/span));k=Math.floor(p*cs.length);cs.forEach((c,j)=>{c.classList.toggle('seen',j<=k);c.style.setProperty('--d',k-j)})}else{cs.forEach((c,j)=>{const t=parseFloat(getComputedStyle(c).top)||0;if(c.getBoundingClientRect().top<=t+4)k=j})}show(k)}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 cs.forEach((c,j)=>c.addEventListener('click',()=>{cur=-1;show(j)}))})();
 
@@ -1776,5 +1777,12 @@ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targe
 
 ;(function(){const q=[...document.querySelectorAll('.hqi')];if(!q.length)return;let i=0;q[0].classList.add('on');
 setInterval(()=>{if(getComputedStyle(q[0].parentNode).display==='none')return;const a=q[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),600);i=(i+1)%q.length;q[i].classList.add('on')},3400)})();
+
+;(function(){if(!document.body.classList.contains('mix'))return;const qs=[...document.querySelectorAll('.faq .qa')];if(!qs.length)return;
+const items=qs.map(q=>{const t=q.querySelector('.b-a .txt');if(!t)return null;const ws=[];
+ (function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='tw';s.textContent=p;ws.push(s);f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(t);
+ return {a:q.querySelector('.b-a'),ws,done:0}}).filter(Boolean);
+function upd(){const vh=innerHeight;items.forEach(it=>{if(it.done>=it.ws.length)return;const r=it.a.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh*.98-r.top)/(vh*.32)));const n=Math.ceil(p*it.ws.length);for(let i=it.done;i<n;i++)it.ws[i].classList.add('on');it.done=Math.max(it.done,n)})}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 </script>
 </body></html>
