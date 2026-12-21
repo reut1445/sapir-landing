@@ -2106,13 +2106,12 @@ html,body{overflow-x:clip!important}
  .mix .hm-chips{margin-top:0}
 }
 @media (max-width:820px){.mix .hqi.out{opacity:0;transition:opacity .2s}}
-/* mobile: before/after photos big and side by side */
+/* mobile: before/after bigger, keep the tilted overlap */
 @media (max-width:860px){
  .mix .path .stop .stop-vis:has(.bapair){width:100%!important;justify-self:stretch}
- .mix .bapair{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .mix .bp{position:relative;inset:auto!important;width:auto!important;rotate:0deg!important;padding:6px 6px 0;border-radius:18px}
- .mix .bp img{border-radius:13px}
- .mix .bp figcaption{font-size:1.6rem;padding:.3rem 0 .45rem}
+ .mix .bapair{width:94%;margin-inline:auto}
+ .mix .bp figcaption{font-size:1.7rem}
+}
 }
 @media (max-width:860px){
  .mix .path .stop:has(.bapair) .stop-vis{grid-column:1/-1!important;position:relative;z-index:2}
