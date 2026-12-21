@@ -862,6 +862,12 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 @keyframes shpop{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.shout .sh-a,.shout .sh-b{opacity:1;transform:none;clip-path:none}.shout .sh-ul path{stroke-dashoffset:0}}
 .ab2-blob.b1 path{transform-box:view-box;transform-origin:50% 50%;transform:scale(.95)}
+/* about: ONE shape. coral blob = the frame itself, Sapir fully inside, masked by the exact same path */
+.ab2-fr{position:absolute;left:3%;top:3%;width:94%;height:95%;z-index:2;background:#E8384F;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.ab2-stage .ab2-fr img.ab2-body{position:absolute;inset:auto;left:0;top:5%;width:100%;height:auto;object-fit:initial!important;-webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important}
+.ab2-blob.b2{left:0;top:9%;width:96%;height:92%}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -1190,8 +1196,8 @@ html,body{overflow-x:clip!important}
   <div class="ab2-grid">
    <div class="ab2-stage rv">
     <svg class="ab2-blob b2" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M44 38C70 12 122 6 154 28s46 70 30 110-62 58-104 50S16 150 12 110s6-48 32-72z"/></svg>
-    <svg class="ab2-blob b1" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z"/></svg>
-    <img class="ab2-body" src="assets/sapir-stripe.webp?v=8" alt="ספיר אזולאי">
+    <div class="ab2-fr">
+    <img class="ab2-body" src="assets/sapir-stripe-cut.webp?v=8" alt="ספיר אזולאי"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="abclip" clipPathUnits="objectBoundingBox"><path transform="translate(.06 .2) scale(.0045 .0042)" d="M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z"/><polygon points=".08,0 .99,0 .99,.42 .08,.42"/></clipPath></svg>
     <div class="ab2-co c1"><div class="t"><b>8</b><span>שנים עם נשים</span></div><svg class="ab2-ar a1" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M84 14C60 8 34 16 14 40"/><path class="hd" pathLength="1" d="M26 38L13 41L15 28"/></svg></div>
     <div class="ab2-co c2"><div class="t"><b>1,000</b><span>נשים ליוויתי</span></div><svg class="ab2-ar a2" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M6 14C30 8 56 16 76 40"/><path class="hd" pathLength="1" d="M64 38L77 41L75 28"/></svg></div>
