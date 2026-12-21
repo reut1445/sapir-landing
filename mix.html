@@ -427,7 +427,7 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 .btn,.cta{white-space:nowrap;max-width:100%}
 @media (max-width:860px){.btn .bt{display:none}.btn{font-size:1rem}}
 @media (max-width:860px){.btn:not(.sticky .btn){gap:.55rem;padding:.4rem 1rem .4rem .4rem!important;max-width:100%}.btn i{width:2.3rem;height:2.3rem}}
-
+.tring{position:absolute;inset:0;animation:spin 26s linear infinite;font-family:var(--head);font-weight:800;font-size:12.5px;color:var(--acc)}.tring i{position:absolute;left:50%;top:5%;height:45%;width:1.2em;margin-left:-.6em;transform-origin:50% 100%;rotate:var(--a);text-align:center;font-style:normal;line-height:1}@media (prefers-reduced-motion:reduce){.tring{animation:none}}
 /* ===== DARK EDITORIAL SYSTEM ===== */
 body.dark{background:#FFF8F0}
 .x-wrap{width:min(90vw,1240px);margin:0 auto;position:relative;z-index:2}
@@ -1566,12 +1566,12 @@ p.x-center{width:100%;max-width:none!important;text-align:center;display:block!i
 /* shout line: centered, big, write-on reveal */
 .price .short.shout{display:block;text-align:center;margin:clamp(2.2rem,5vh,3.4rem) auto clamp(1.6rem,4vh,2.6rem);font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.05;color:var(--plum,#35162F);opacity:1;transform:none}
 .shout .sh-a{display:block;font-size:.62em;color:var(--coral,#E8384F);opacity:0;transform:translateY(18px) rotate(-3deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.3,1)}
-.shout .sh-b{position:relative;display:inline-block;clip-path:inset(-20% 0 -40% 100%);transition:clip-path 1.3s .35s cubic-bezier(.65,0,.25,1)}
+.shout .sh-b{position:relative;display:inline-block;clip-path:inset(-20% 0 -90% 100%);transition:clip-path 1.3s .35s cubic-bezier(.65,0,.25,1)}
 .shout em{font-style:normal;color:var(--coral,#E8384F)}
-.shout .sh-ul{position:absolute;right:0;left:0;bottom:-.18em;width:100%;height:.32em;overflow:visible}
+.shout .sh-ul{position:absolute;right:0;left:0;bottom:-.46em;width:100%;height:.32em;overflow:visible}
 .shout .sh-ul path{fill:none;stroke:var(--sun,#FFD76A);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s 1.55s cubic-bezier(.6,0,.3,1)}
 .shout.in .sh-a{opacity:1;transform:none}
-.shout.in .sh-b{clip-path:inset(-20% 0 -40% 0);animation:shpop .5s 1.6s cubic-bezier(.3,1.6,.4,1)}
+.shout.in .sh-b{clip-path:inset(-20% 0 -90% 0);animation:shpop .5s 1.6s cubic-bezier(.3,1.6,.4,1)}
 .shout.in .sh-ul path{stroke-dashoffset:0}
 @keyframes shpop{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.shout .sh-a,.shout .sh-b{opacity:1;transform:none;clip-path:none}.shout .sh-ul path{stroke-dashoffset:0}}
@@ -1582,6 +1582,7 @@ p.x-center{width:100%;max-width:none!important;text-align:center;display:block!i
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .ab2-stage .ab2-fr img.ab2-body{position:absolute;inset:auto;left:0;top:5%;width:100%;height:auto;object-fit:initial!important;-webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important}
 .ab2-blob.b2{left:0;top:9%;width:96%;height:92%}
+.path:after{height:calc(100% - 40px)!important;transform:scaleY(var(--pp,0));transform-origin:50% 0;will-change:transform}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -1797,7 +1798,7 @@ html,body{overflow-x:clip!important}
 .mix .hero .hst:after{height:14%!important}
 .mix .lp2 .pb.c3{color:#FFF8F0!important}
 .mix .hero .hsap{height:110%!important}
-@media (max-width:820px){.mix .hero .hsap{height:112%!important}}
+@media (max-width:820px){.mix .hero .hsap{height:100%!important}}
 /* ===== after-signup storytelling ===== */
 .mix .price .h3{text-align:center}
 .st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:start;max-width:920px;margin:clamp(20px,4vh,40px) auto clamp(30px,5vh,56px);opacity:1!important;transform:none!important}
@@ -1953,14 +1954,9 @@ html,body{overflow-x:clip!important}
 .mix .taste{text-align:center}
 /* 12 days: centered figure + bold 12 badge */
 .mix .days12{position:relative;overflow:hidden;background:linear-gradient(180deg,#F6EDF1,#FFF3D6)}
-.mix .d12-n{display:none}
 @media (max-width:860px){
  .mix .days12{display:flex!important;flex-direction:column;align-items:center;padding:26px 16px 22px!important}
  .mix .days12 .belly-img{width:min(62vw,250px)!important;position:relative;z-index:1;margin:0 auto}
- .mix .d12-n{display:grid;place-items:center;position:absolute;z-index:2;top:22px;right:14px;width:94px;height:94px;border-radius:50%;background:#E8384F;color:#FFF8F0;rotate:8deg;box-shadow:0 16px 30px -14px rgba(232,56,79,.8);animation:d12b 3s ease-in-out infinite}
- .mix .d12-n b{font-family:var(--num);font-size:2.6rem;line-height:.8}
- .mix .d12-n span{font-family:var(--hand);font-size:1.15rem;line-height:1;margin-top:-6px}
- .mix .d12-n:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px dashed #FFD76A;animation:d12r 14s linear infinite}
  .mix .days12:after{content:"";position:absolute;left:50%;top:40px;width:260px;height:260px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,106,.7),transparent);z-index:0}
  .mix .dayrow{position:relative;z-index:1;width:100%;margin-top:16px}
 }
@@ -2004,6 +2000,48 @@ html,body{overflow-x:clip!important}
 .mix .faq .b-a .txt{opacity:1!important;transition:none}
 .mix .faq .tw{display:inline-block;opacity:0;transform:translateY(.45em) scale(.85);transition:opacity .22s,transform .35s cubic-bezier(.2,1.8,.4,1)}
 .mix .faq .tw.on{opacity:1;transform:none}
+/* mobile: Sapir right under the headline */
+@media (max-width:820px){
+ .mix .hero .top{display:contents}
+ .mix .hero header{order:0}.mix .hero .pre{order:1}.mix .hero h1{order:2}
+ .mix .hero .hst{order:3;margin-top:3vh!important;min-height:360px!important}
+ .mix .hero .pre,.mix .hero .sub,.mix .hero .tools{padding-inline:16px}
+ .mix .hero .sub{order:4;margin-top:14px}.mix .hero .cta{order:5}.mix .hero .tools{order:6;margin-bottom:28px}
+ .mix .hero .logo{width:104px!important}
+ .mix .hero .pre{margin-top:6px;font-size:.92rem}
+}
+/* desktop hero: cursor-driven depth */
+.mix .hx-blob{display:none}
+@media (min-width:821px) and (hover:hover){
+ .mix .hero{--mx:50%;--my:30%}
+ .mix .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,215,106,.38),rgba(232,56,79,.10) 45%,transparent 70%);transition:opacity .4s}
+ .mix .hero .top,.mix .hero header{position:relative;z-index:2}
+ .mix .hx-blob{display:block;position:absolute;z-index:0;border-radius:50%;pointer-events:none;filter:blur(2px);will-change:transform}
+ .mix .hx-blob.b1{width:150px;height:150px;left:9%;top:16%;background:radial-gradient(circle at 35% 30%,#FFE39A,#FFD76A 55%,#C27D14);opacity:.85}
+ .mix .hx-blob.b2{width:90px;height:90px;right:11%;top:22%;background:radial-gradient(circle at 35% 30%,#FF8A9C,#E8384F 60%,#B81F35);opacity:.8}
+ .mix .hx-blob.b3{width:46px;height:46px;left:22%;top:48%;background:radial-gradient(circle at 35% 30%,#7a4a6e,#35162F);opacity:.75}
+ .mix .hx-blob.b4{width:60px;height:60px;right:24%;top:50%;background:radial-gradient(circle at 35% 30%,#FFE9B0,#FFD76A);opacity:.9}
+ .mix .hero h1 .ln{display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .mix .hero .n12c .cal{transition:transform .5s cubic-bezier(.2,1.4,.3,1)}
+ .mix .hero .cta{transition:transform .35s cubic-bezier(.2,1.4,.3,1),box-shadow .3s}
+}
+
+/* 12-days: approved seal + big day numbers */
+.mix .days12{padding-bottom:20px!important}
+.mix .days12 .dayrow{gap:7px;margin-top:6px}
+.mix .days12 .dayrow b{font-size:clamp(1.25rem,2.1vw,1.9rem);opacity:.75;font-weight:800}
+.mix .days12 .dayrow span{border-radius:12px}
+.mix .d12-n{display:grid;place-items:center;position:absolute;z-index:3;top:18px;right:18px;width:104px;height:104px;border-radius:50%;background:#FFF8F0;color:#35162F;rotate:-8deg;box-shadow:0 0 0 3px #E8384F,0 0 0 7px #FFF8F0,0 0 0 8.5px #E8384F,0 14px 26px -12px rgba(53,22,47,.5);animation:d12in .7s .3s cubic-bezier(.3,1.6,.4,1) both}
+.mix .d12-n .ring{color:#E8384F;font-size:10px;font-weight:800;animation-duration:20s}
+.mix .d12-n .ring i{top:4%;height:46%}
+.mix .d12-n .core{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#E8384F;color:#FFF8F0;line-height:1}
+.mix .d12-n .core i{font-style:normal;font-size:1.25rem;font-weight:900;line-height:1;margin-bottom:1px}
+.mix .d12-n .core b{font-family:var(--num);font-size:1.45rem;line-height:.85}
+.mix .d12-n .core span{font-size:.66rem;font-weight:800;margin-top:1px}
+@keyframes d12in{from{opacity:0;scale:1.6;rotate:-30deg}}
+@keyframes d12r{to{transform:rotate(360deg)}}
+@media (min-width:861px){.mix .d12-n{top:22px;right:24px;width:118px;height:118px}}
+@media (max-width:860px){.mix .days12{padding:20px 14px 16px!important}.mix .days12 .dayrow{grid-template-columns:repeat(6,1fr);gap:8px}.mix .days12 .dayrow b{font-size:1.55rem}.mix .days12:after{top:24px}}
 
 </style></head><body class="light mix">
 <div class="belt" aria-hidden="true"><b></b></div>
@@ -2046,7 +2084,7 @@ html,body{overflow-x:clip!important}
  <div class="wrap stat-wrap">
   <p class="alone rv">מה שלא ידעתי אז, זה שלא הייתי לבד בתחושה הזו</p>
   <div class="stat rv"><div class="women100" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="stat-n"><b class="num count" data-to="61" data-suf="%">61%</b><span>כ-61% מהנשים סובלות מנפיחות בבטן</span></div></div>
-  <p class="comfort rv">זו אולי נחמה קטנה מאוד,<br>אבל חשוב שתדעי שיש לתופעות הזו סיבות<br>ושבהחלט אפשר לשפר את המצב<br><b>בעזרת תזונה נכונה ושינויים באורח החיים שלך.</b></p>
+  <p class="comfort rv">זו אולי נחמה קטנה מאוד,<br>אבל חשוב שתדעי שיש לתופעה הזו סיבות<br>ושבהחלט אפשר לשפר את המצב<br><b>בעזרת תזונה נכונה ושינויים באורח החיים שלך.</b></p>
   <div class="ctabox rv"><a class="btn" href="#offer">כן, אני רוצה בטן שטוחה ולא נפוחה תוך 12 יום<i></i></a><ul class="micro"><li>גישה מיידית למייל, תוך 60 שניות מהתשלום</li><li>החזר כספי מלא תוך 7 ימים, בלי שאלות</li></ul></div>
  </div>
 </section>
@@ -2055,7 +2093,7 @@ html,body{overflow-x:clip!important}
  <div class="wrap">
   <div class="sec-head"><h2 class="h2 sp">למה הבטן שלך נפוחה, ולמה <span class="mk">עוד דיאטה לא תפתור</span> את זה</h2></div>
   <div class="why-row rv"><div class="why-vis"><img class="il-img" src="assets/il-balloon.webp?v=8" alt="בלון עם סרט מידה: נפיחות היא אוויר, לא שומן" loading="lazy"></div><div class="why-txt"><span class="step-n">1</span><p class="lead">נפיחות היא לא שומן, ודיאטה בנויה להוריד שומן.</p><p>את יכולה לרדת שני קילו והבטן תישאר אותה בטן ועדיין תישאר נפיחות</p></div></div>
-  <div class="why-band rv"><div class="why-vis car-vis"><img class="il-img" src="assets/il-car-card.webp?v=8" alt="מכונית עם פנצ׳ר ומכסה מנוע פתוח" loading="lazy"></div><p class="band-q">זה כמו שיהיה לך פנצ׳ר בגלגל וכדי לפתור את זה את תבדקי את המכסה מנוע. לא משנה מה תעשי שם, הגלגל עדיין ישאר מפונצ׳ר.</p></div>
+  <div class="why-band rv"><div class="why-vis car-vis"><img class="il-img" src="assets/il-car-card.webp?v=8" alt="מכונית עם פנצ׳ר ומכסה מנוע פתוח" loading="lazy"></div><p class="band-q">זה כמו שיהיה לך פנצ׳ר בגלגל וכדי לפתור את זה את תבדקי את מכסה המנוע. לא משנה מה תעשי שם, הגלגל עדיין יישאר מפונצ׳ר.</p></div>
   <div class="why-row rev rv"><div class="why-vis"><div class="cycle" aria-hidden="true"><svg viewBox="0 0 300 300" class="ill cyc-ring"><defs><marker id="cyar" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path class="ah" d="M2 1.5L8 6L2 10.5"/></marker></defs><path class="arc" style="--d:0.0s" d="M212.6 57.1A112 112 0 0 1 252.3 104.4" marker-end="url(#cyar)"/><path class="arc" style="--d:0.5s" d="M252.3 195.6A112 112 0 0 1 212.6 242.9" marker-end="url(#cyar)"/><path class="arc" style="--d:1.0s" d="M87.4 242.9A112 112 0 0 1 47.7 195.6" marker-end="url(#cyar)"/><path class="arc" style="--d:1.5s" d="M47.7 104.4A112 112 0 0 1 87.4 57.1" marker-end="url(#cyar)"/></svg>
  <span class="cn n1">מונעת מעצמך אוכל</span><span class="cn n2">ארוחה גדולה,<br>סלטים ענקיים</span><span class="cn n3">ממתיקים ומשקאות דיאט</span><span class="cn n4">הבטן מתנפחת</span></div></div><div class="why-txt"><span class="step-n">2</span><p class="lead">ולפעמים זה אפילו גרוע יותר. דיאטה מביאה איתה בדיוק את מה שמנפח:</p><p>את מונעת מעצמך אוכל, ואז מגיעה לארוחה גדולה, סלטים ענקיים, ממתיקים ומשקאות דיאט.</p><p>אז הבטן מתנפחת, וככל שאת מנסה להקפיד על הדיאטה את מרגישה יותר נפיחות.</p><p class="hand-line">ואף אחד לא הסביר לך איך זה עובד.</p></div></div>
   <div class="bridge-wrap rv"><img class="il-img bridge-il" src="assets/il-question.webp?v=8" alt="אישה מול ענן של סימני שאלה" loading="lazy"><p class="bridge">ומה הפתרון לנפיחות בבטן?</p></div>
@@ -2065,11 +2103,11 @@ html,body{overflow-x:clip!important}
 <section class="sec sol">
  <div class="wrap">
   <div class="sec-head"><h2 class="h2 sp">מה <span class="mk">לא סיפרו לך</span> על נפיחות?</h2>
-  <p class="intro rv">השיטה להורדת נפיחות, זאת שתפסיק אצלך את הנפיחות לגמרי, ואפילו תגרום לך לרדת 1-3 קילו (ככה על הדרך בלי שבכלל התכוונת)<b class="hl">הוא להבין את הגוף שלך וההורמונים שלך קודם</b></p></div>
+  <p class="intro rv">השיטה להורדת נפיחות, זאת שתפסיק אצלך את הנפיחות לגמרי, ואפילו תגרום לך לרדת 1-3 קילו (ככה על הדרך בלי שבכלל התכוונת)<b class="hl">היא להבין את הגוף שלך וההורמונים שלך קודם</b></p></div>
   <div class="talk">
-   <div class="talk-row rv"><div class="talk-vis"><img class="il-img" src="assets/il-sign.webp?v=8" alt="שלט הכוונה עם חצים לכל הכיוונים" loading="lazy"></div><div class="talk-txt"><p class="talk-k">מה זה אומר?</p><p>רוב היועצים והמאמרים באינטרנט נותנים לך תשובות ״חד משמעיות״ לאיזו מאכלים את צריכה להימנע, או מה את צריכה ולא צריכה לעשות.</p><p><b>אבל גם כשאת כבר פועלת ככה - זה לא באמת עובד.</b></p></div></div>
+   <div class="talk-row rv"><div class="talk-vis"><img class="il-img" src="assets/il-sign.webp?v=8" alt="שלט הכוונה עם חצים לכל הכיוונים" loading="lazy"></div><div class="talk-txt"><p class="talk-k">מה זה אומר?</p><p>רוב היועצים והמאמרים באינטרנט נותנים לך תשובות ״חד משמעיות״ מאילו מאכלים את צריכה להימנע, או מה את צריכה ולא צריכה לעשות.</p><p><b>אבל גם כשאת כבר פועלת ככה - זה לא באמת עובד.</b></p></div></div>
    <div class="talk-q rv"><p class="talk-k">תני לי לשאול אותך משהו</p><p class="qq">האם יועץ תעסוקתי יכול לייעץ לכולם להיות רופאים כי זה מקצוע שמכניס הרבה כסף?</p><p class="no">לא, נכון?</p><p class="qa">אולי רפואה לא מעניינת חלק מהאנשים<br>אולי מה שהמקצוע מציע לא מתאים לכולם<br>כנראה שלחלק זה יעבוד כי זה יתאים להם<br>אבל זה ממש לא יכול להיות עצה כללית שכולם מקבלים.</p></div>
-   <div class="talk-row rev rv dairy2"><div class="talk-vis"><img class="il-img" src="assets/il-milk.webp?v=8" alt="קרטון חלב, כוס חלב וגבינה" loading="lazy"></div><div class="talk-txt"><p class="talk-k big-k">אז למה בעצות לגוף אנחנו מקבלות את זה שיש ״מאכלים שמנפחים את כולן״</p><p>מערכת העיקול שלנו עוברת עם השנים שינויים.</p><p><span class="ok">יש תקופות שנאכל מוצרי חלב וזה יעבור חלק.</span><br><span class="bad">ויש תקופות שנאכל מוצרי חלב, והבטן תתנפח, תכאב, ותהיה מלאה בגזים…</span></p><p>מן תחושת אי נוחות כזו בתוך הגוף של עצמך. וזה לא רק עם מוצרי חלב, זה יכול להיות נכון להרבה מאכלים אחרים.</p></div></div>
+   <div class="talk-row rev rv dairy2"><div class="talk-vis"><img class="il-img" src="assets/il-milk.webp?v=8" alt="קרטון חלב, כוס חלב וגבינה" loading="lazy"></div><div class="talk-txt"><p class="talk-k big-k">אז למה בעצות לגוף אנחנו מקבלות את זה שיש ״מאכלים שמנפחים את כולן״</p><p>מערכת העיכול שלנו עוברת עם השנים שינויים.</p><p><span class="ok">יש תקופות שנאכל מוצרי חלב וזה יעבור חלק.</span><br><span class="bad">ויש תקופות שנאכל מוצרי חלב, והבטן תתנפח, תכאב, ותהיה מלאה בגזים…</span></p><p>מן תחושת אי נוחות כזו בתוך הגוף של עצמך. וזה לא רק עם מוצרי חלב, זה יכול להיות נכון להרבה מאכלים אחרים.</p></div></div>
   </div>
   <div class="secret rv"><svg class="wave-listen" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path id="wl"/></svg>
    <h2 class="big">הסוד - הוא להקשיב לגוף, להבין מה הם המאכלים שמנפחים <span class="mk">אישית אותך</span> בתקופה הזו, ולהבין איך לפעול איתם בצורה חכמה ובריאה! וזה בדיוק מה שאנחנו עושות בקורס שלי!</h2>
@@ -2088,14 +2126,14 @@ html,body{overflow-x:clip!important}
    <div class="n12 rv"><b>12</b><span>שיעורים</span></div>
    <div class="rv"><p class="lead">12 שיעורים קצרים וממוקדים שמלמדים אותך בדיוק מה מנפח אותך, ואיך מורידים את זה.</p><p>בסוף כל שיעור תקבלי משימה מעשית שמקדמת אותך למטרה.<br><b>ככה שכבר בתוך 12 ימים תתחילי לראות תוצאות ראשונות!</b></p></div>
   </div>
-  <div class="days12 rv" aria-hidden="true"><div class="d12-n"><b>12</b><span>ימים</span></div><img class="il-img belly-img" src="assets/il-flat-full.webp?v=8" alt="אישה מחייכת עם בטן שטוחה ורגועה" loading="lazy"><div class="dayrow"><span><b>1</b></span><span><b>2</b></span><span><b>3</b></span><span><b>4</b></span><span><b>5</b></span><span><b>6</b></span><span><b>7</b></span><span><b>8</b></span><span><b>9</b></span><span><b>10</b></span><span><b>11</b></span><span><b>12</b></span></div></div>
+  <div class="days12 rv" aria-hidden="true"><div class="d12-n"><span class="tring ring" aria-hidden="true"><i style="--a:0.00deg">נ</i><i style="--a:-7.50deg">ב</i><i style="--a:-15.00deg">ד</i><i style="--a:-22.50deg">ק</i><i style="--a:-30.00deg">&nbsp;</i><i style="--a:-37.50deg">ו</i><i style="--a:-45.00deg">מ</i><i style="--a:-52.50deg">א</i><i style="--a:-60.00deg">ו</i><i style="--a:-67.50deg">ש</i><i style="--a:-75.00deg">ר</i><i style="--a:-82.50deg">&nbsp;</i><i style="--a:-90.00deg">·</i><i style="--a:-97.50deg">&nbsp;</i><i style="--a:-105.00deg">2</i><i style="--a:-112.50deg">1</i><i style="--a:-120.00deg">&nbsp;</i><i style="--a:-127.50deg">י</i><i style="--a:-135.00deg">מ</i><i style="--a:-142.50deg">י</i><i style="--a:-150.00deg">ם</i><i style="--a:-157.50deg">&nbsp;</i><i style="--a:-165.00deg">·</i><i style="--a:-172.50deg">&nbsp;</i><i style="--a:-180.00deg">נ</i><i style="--a:-187.50deg">ב</i><i style="--a:-195.00deg">ד</i><i style="--a:-202.50deg">ק</i><i style="--a:-210.00deg">&nbsp;</i><i style="--a:-217.50deg">ו</i><i style="--a:-225.00deg">מ</i><i style="--a:-232.50deg">א</i><i style="--a:-240.00deg">ו</i><i style="--a:-247.50deg">ש</i><i style="--a:-255.00deg">ר</i><i style="--a:-262.50deg">&nbsp;</i><i style="--a:-270.00deg">·</i><i style="--a:-277.50deg">&nbsp;</i><i style="--a:-285.00deg">2</i><i style="--a:-292.50deg">1</i><i style="--a:-300.00deg">&nbsp;</i><i style="--a:-307.50deg">י</i><i style="--a:-315.00deg">מ</i><i style="--a:-322.50deg">י</i><i style="--a:-330.00deg">ם</i><i style="--a:-337.50deg">&nbsp;</i><i style="--a:-345.00deg">·</i><i style="--a:-352.50deg">&nbsp;</i></span><div class="core"><i>✓</i><b>12</b><span>ימים</span></div></div><img class="il-img belly-img" src="assets/il-girl12.webp?v=8" alt="אישה מחייכת עם בטן שטוחה ורגועה" loading="lazy"><div class="dayrow"><span><b>1</b></span><span><b>2</b></span><span><b>3</b></span><span><b>4</b></span><span><b>5</b></span><span><b>6</b></span><span><b>7</b></span><span><b>8</b></span><span><b>9</b></span><span><b>10</b></span><span><b>11</b></span><span><b>12</b></span></div></div>
   <p class="taste rv">הנה טעימה ממה שמחכה לך בפנים:</p>
   <div class="mods">
    <article class="mod rv" style="--i:0"><div class="mod-t"><span class="mod-n">1</span><p><b>מודול 1: מבוא לנפיחות בבטן.</b> תלמדי מהי נפיחות, איך היא משפיעה עלינו כנשים, מה הגורמים הנפוצים לה, ומה ההבדל בין נפיחות זמנית לנפיחות קבועה.</p></div><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 1</b><ul><li class="done"><i></i>שיעור 1</li><li class="now"><i></i>שיעור 2</li><li class=""><i></i>שיעור 3</li><li class=""><i></i>שיעור 4</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-vid"><img src="assets/module1-screen.webp?v=8" alt="צילום מסך ממודול 1"><span class="sim-play"></span><div class="sim-time"><span></span></div></div></div></div></div><div class="base"></div></div></article>
-   <article class="mod rv" style="--i:1"><div class="mod-t"><span class="mod-n">2</span><p><b>מודול 2: כלים ופרקטיקה ליום-יום, איך מורידים את הנפיחות בתכלס.</b> תלמדי אילו מזונות משפיעים על הנפיחות, ותקבלי 8 כלים מדויקים להורדתה, עם התנסות בסוף כל שיעור.</p></div><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 2</b><ul><li class="done"><i></i>שיעור 5</li><li class="done"><i></i>שיעור 6</li><li class="now"><i></i>שיעור 7</li><li class=""><i></i>שיעור 8</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-tools"><p>8 כלים</p><div class="sim-ic"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M13 3l8 8-3 3-8-8zM11.5 7.5L3 16l3 3 8.5-8.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M15 3l6 6-3 3-6-6zM12 9l-7 7-1 4 4-1 7-7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M8 3c1.5 4 2.5 6.5 4 9M16 3c-1.5 4-2.5 6.5-4 9M12 12l-4.5 9M12 12l4.5 9"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 1 7-7v7h4M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 15L15 4l4 4L8 19zM7 18l-1.5 1.5M10 15.5l1.5 1.5M13 12.5l1.5 1.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18M10.5 12.5h3v3h-3z"/></svg></span></div><div class="sim-task"><i></i><span>משימה להיום</span></div></div></div></div></div><div class="base"></div></div></article>
+   <article class="mod rv" style="--i:1"><div class="mod-t"><span class="mod-n">2</span><p><b>מודול 2: כלים ופרקטיקה ליום-יום, איך מורידים את הנפיחות בתכל׳ס.</b> תלמדי אילו מזונות משפיעים על הנפיחות, ותקבלי 8 כלים מדויקים להורדתה, עם התנסות בסוף כל שיעור.</p></div><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 2</b><ul><li class="done"><i></i>שיעור 5</li><li class="done"><i></i>שיעור 6</li><li class="now"><i></i>שיעור 7</li><li class=""><i></i>שיעור 8</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-tools"><p>8 כלים</p><div class="sim-ic"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M13 3l8 8-3 3-8-8zM11.5 7.5L3 16l3 3 8.5-8.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M15 3l6 6-3 3-6-6zM12 9l-7 7-1 4 4-1 7-7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M8 3c1.5 4 2.5 6.5 4 9M16 3c-1.5 4-2.5 6.5-4 9M12 12l-4.5 9M12 12l4.5 9"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 1 7-7v7h4M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 15L15 4l4 4L8 19zM7 18l-1.5 1.5M10 15.5l1.5 1.5M13 12.5l1.5 1.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18M10.5 12.5h3v3h-3z"/></svg></span></div><div class="sim-task"><i></i><span>משימה להיום</span></div></div></div></div></div><div class="base"></div></div></article>
    <article class="mod rv" style="--i:2"><div class="mod-t"><span class="mod-n">3</span><p><b>מודול 3: איך שומרים על התוצאות לאורך זמן.</b> טכניקות להטמעת הרגלים חדשים ללא תלות בכוח רצון, ושיעורים שיעזרו לך לשמור על בטן לא נפוחה לאורך זמן, ובתכל׳ס, אלו שיעורים שיעזרו לך להתמיד בקלות בכל מה שתבחרי.</p></div><div class="lap sim"><div class="scr"><div class="sim-bar"><i></i><i></i><i></i><span>חטובה בכיף · האזור האישי</span></div><div class="sim-body"><aside class="sim-side"><b>מודול 3</b><ul><li class="done"><i></i>שיעור 9</li><li class="done"><i></i>שיעור 10</li><li class="done"><i></i>שיעור 11</li><li class="now"><i></i>שיעור 12</li></ul><div class="sim-prog"><span></span></div></aside><div class="sim-main"><div class="sim-streak"><div class="sim-days"><span><b>1</b></span><span><b>2</b></span><span><b>3</b></span><span><b>4</b></span><span><b>5</b></span><span><b>6</b></span><span><b>7</b></span><span><b>8</b></span><span><b>9</b></span><span><b>10</b></span><span><b>11</b></span><span><b>12</b></span></div><svg class="sim-chart" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 10 C 40 14, 60 30, 90 36 S 150 58, 200 62"/></svg></div></div></div></div><div class="base"></div></div></article>
   </div>
-  <p class="priv rv">התכנית היא לא בקבוצה, היא שלך פרטית! ואת יכולה לצפות בה מתי שרק תרצי עם גישה לכל החיים!</p>
+  <p class="priv rv">התוכנית היא לא בקבוצה, היא שלך פרטית! ואת יכולה לצפות בה מתי שרק תרצי עם גישה לכל החיים!</p>
   <div class="ctabox rv"><a class="btn" href="#offer">כן, אני רוצה ללמוד מה מנפח דווקא אותי<i></i></a><ul class="micro"><li>גישה מיידית, והקורס שלך לכל החיים</li><li>שיעור קצר ומשימה קצרצרה ביום, בקצב שלך</li><li>בנוסף לתכנים תקבלי בחינם בונוסים מיוחדים</li></ul></div>
  </div>
 </section>
@@ -2151,7 +2189,7 @@ html,body{overflow-x:clip!important}
   <h2 class="h2 rv">למה הקורס הוא <span class="mk">הפתרון המושלם עבורך</span>!</h2>
   <div class="tbl rv" role="table">
    <div class="row head" role="row"><span></span><span>עוד דיאטה</span><span>תוספים ואבקות</span><span class="win">הקורס</span></div>
-   <div class="row" role="row"><span>התאמה אישית</span><span data-l="עוד דיאטה">לא באמת מותאם אלייך אותה דיאטה לכולן</span><span data-l="תוספים ואבקות">הרבה מוצרים שלאו דווקא מתאימים אלייך</span><span class="win" data-l="הקורס">הדרכות וכלים עם התאמה למה שנכון עבורך - את בוחרת את הכלי שמתאים לך</span></div>
+   <div class="row" role="row"><span>התאמה אישית</span><span data-l="עוד דיאטה">לא באמת מותאמת אלייך, אותה דיאטה לכולן</span><span data-l="תוספים ואבקות">הרבה מוצרים שלאו דווקא מתאימים אלייך</span><span class="win" data-l="הקורס">הדרכות וכלים עם התאמה למה שנכון עבורך - את בוחרת את הכלי שמתאים לך</span></div>
    <div class="row" role="row"><span>מה קורה לבטן</span><span data-l="עוד דיאטה">נשארת, ולפעמים מתנפחת יותר</span><span data-l="תוספים ואבקות">לפעמים עוזר קצת אבל את לא באמת מבינה מה קורה אצלך בגוף</span><span class="win" data-l="הקורס">מטפלים ישר במה שמנפח אותה - ואת מבינה בדיוק למה</span></div>
    <div class="row" role="row"><span>מה זה דורש</span><span data-l="עוד דיאטה">רעב והגבלות</span><span data-l="תוספים ואבקות">לנסות מוצר אחרי מוצר, בלי לדעת איזה מתאים לך</span><span class="win" data-l="הקורס">12 שיעורים קצרים, ומשימה קצרצרה אחרי כל אחד</span></div>
    <div class="row" role="row"><span>מה נשאר אחרי</span><span data-l="עוד דיאטה">בדרך כלל עולים ויורדים</span><span data-l="תוספים ואבקות">עוזר רק אם לוקחים על החיים</span><span class="win" data-l="הקורס">כלים והרגלים שנשארים איתך לכל החיים + גישה לקורס לכל החיים</span></div>
@@ -2172,17 +2210,17 @@ html,body{overflow-x:clip!important}
    </div>
   </div>
   <div class="items">
-   <div class="item main rv"><h3>הקורס "לנצח את הנפיחות בבטן"</h3><p>12 שיעורים קצרים וממוקדים, 8 כלים מדויקים להורדת הנפיחות, ומשימה קצרצרה אחרי כל שיעור. בקצב שלך, מתי שנוח לך, עם גישה לכל החיים.</p><p class="val">שווי: 879 ₪</p></div>
+   <div class="item main rv"><h3>הקורס ״לנצח את הנפיחות בבטן״</h3><p>12 שיעורים קצרים וממוקדים, 8 כלים מדויקים להורדת הנפיחות, ומשימה קצרצרה אחרי כל שיעור. בקצב שלך, מתי שנוח לך, עם גישה לכל החיים.</p><p class="val">שווי: 879 ₪</p></div>
    <div class="item rv"><h3>ובנוסף, בלי תוספת תשלום:</h3><ul class="ticks"><li>פלאנר שבועי - שווי 89 ₪</li><li>הצ׳קליסט של ספיר - שווי 69 ₪</li></ul></div>
   </div>
   <div class="special rv">
    <div class="sp-txt">
     <p class="flag">בונוס מיוחד לימים הקרובים בלבד!</p>
     <h3>הדרכת וידאו מקיפה!</h3>
-    <p class="title">"איך לשמור על החיטוב גם בתקופות לחוצות בחיים, להפחית את הבולמוסים ולצאת ממעגל הדיאטות (לתמיד)״</p>
+    <p class="title">״איך לשמור על החיטוב גם בתקופות לחוצות בחיים, להפחית את הבולמוסים ולצאת ממעגל הדיאטות (לתמיד)״</p>
     <p><b>הנפיחות היא רק השלב הראשון</b><br>הכנתי הדרכה מקיפה של שעה שבה אני מראה לך את המסלול לשמירה על החיטוב, הפחתת הבולמוסים ויציאה ממעגל הדיאטות</p>
     <p class="k">מה תלמדי בהדרכה הזו:</p>
-    <ol class="learn"><li>מה באמת מחזיר אותך למעגל הדיאטות והבולמוסים, גם אחרי שכבר הצלחת לרדת במשקל. תביני סוף סוף למה הבולמוס הוא לא הרגע שבו נשברת.</li><li>למה עוד חוקים ועוד צמצום רק משאירים אותך באותו מקום. התובנה האחת שעשתה אצלי שינוי של 180 מעלות, ומה המחקרים אומרים על זה.</li><li>איך אכילת שוקולד ושתיית מילקשייק יכולות לעזור לך לרדת במשקל - נשמע מעט מוזר אני יודעת, אבל מה שאני מראה בהדרכה הזו מגובה במחקרים בדיוק על זה.</li><li>איך יוצרים דרך שמחזיקה גם כשהחיים לחוצים. גם כשאין זמן להכין הכול מראש, גם אחרי יום שאכלת בו אחרת ממה שתכננת, וגם בערב של הצפה רגשית.</li></ol>
+    <ol class="learn"><li>מה באמת מחזיר אותך למעגל הדיאטות והבולמוסים, גם אחרי שכבר הצלחת לרדת במשקל. תביני סוף סוף למה הבולמוס הוא לא הרגע שבו נשברת.</li><li>למה עוד חוקים ועוד צמצום רק משאירים אותך באותו מקום. התובנה האחת שעשתה אצלי שינוי של 180 מעלות, ומה המחקרים אומרים על זה.</li><li>איך אכילת שוקולד ושתיית מילקשייק יכולות לעזור לך לרדת במשקל - נשמע מעט מוזר, אני יודעת, אבל מה שאני מראה בהדרכה הזו מגובה במחקרים בדיוק על זה.</li><li>איך יוצרים דרך שמחזיקה גם כשהחיים לחוצים. גם כשאין זמן להכין הכול מראש, גם אחרי יום שאכלת בו אחרת ממה שתכננת, וגם בערב של הצפה רגשית.</li></ol>
     <p class="temp">הבונוס הזה הוא זמני רק לנרשמות בימים הקרובים!</p>
     <p class="val">שווי ההדרכה: 349 ₪</p>
    </div>
@@ -2254,7 +2292,7 @@ html,body{overflow-x:clip!important}
 <section class="sec guar">
  <div class="wrap narrow">
   <div class="cert-wrap rv"><span class="glass g1" aria-hidden="true"></span><span class="glass g2" aria-hidden="true"></span><div class="cert"><span class="ribbon" aria-hidden="true"></span><span class="stamp" aria-hidden="true">✓</span>
-   <div class="seal"><svg viewBox="0 0 120 120"><defs><path id="sl" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#sl">החזר כספי מלא · 7 ימים · החזר כספי מלא · 7 ימים · </textPath></text></svg><b>100%</b></div>
+   <div class="seal"><span class="tring" aria-hidden="true"><i style="--a:0.00deg">ה</i><i style="--a:-7.20deg">ח</i><i style="--a:-14.40deg">ז</i><i style="--a:-21.60deg">ר</i><i style="--a:-28.80deg">&nbsp;</i><i style="--a:-36.00deg">כ</i><i style="--a:-43.20deg">ס</i><i style="--a:-50.40deg">פ</i><i style="--a:-57.60deg">י</i><i style="--a:-64.80deg">&nbsp;</i><i style="--a:-72.00deg">מ</i><i style="--a:-79.20deg">ל</i><i style="--a:-86.40deg">א</i><i style="--a:-93.60deg">&nbsp;</i><i style="--a:-100.80deg">·</i><i style="--a:-108.00deg">&nbsp;</i><i style="--a:-115.20deg">7</i><i style="--a:-122.40deg">&nbsp;</i><i style="--a:-129.60deg">י</i><i style="--a:-136.80deg">מ</i><i style="--a:-144.00deg">י</i><i style="--a:-151.20deg">ם</i><i style="--a:-158.40deg">&nbsp;</i><i style="--a:-165.60deg">·</i><i style="--a:-172.80deg">&nbsp;</i><i style="--a:-180.00deg">ה</i><i style="--a:-187.20deg">ח</i><i style="--a:-194.40deg">ז</i><i style="--a:-201.60deg">ר</i><i style="--a:-208.80deg">&nbsp;</i><i style="--a:-216.00deg">כ</i><i style="--a:-223.20deg">ס</i><i style="--a:-230.40deg">פ</i><i style="--a:-237.60deg">י</i><i style="--a:-244.80deg">&nbsp;</i><i style="--a:-252.00deg">מ</i><i style="--a:-259.20deg">ל</i><i style="--a:-266.40deg">א</i><i style="--a:-273.60deg">&nbsp;</i><i style="--a:-280.80deg">·</i><i style="--a:-288.00deg">&nbsp;</i><i style="--a:-295.20deg">7</i><i style="--a:-302.40deg">&nbsp;</i><i style="--a:-309.60deg">י</i><i style="--a:-316.80deg">מ</i><i style="--a:-324.00deg">י</i><i style="--a:-331.20deg">ם</i><i style="--a:-338.40deg">&nbsp;</i><i style="--a:-345.60deg">·</i><i style="--a:-352.80deg">&nbsp;</i></span><b>100%</b></div>
    <h2 class="h2">אחריות <span class="mk">קלה וברורה</span>!</h2>
    <p>אני בטוחה ב-100% בקורס הזה, ולכן הנה האחריות שלי<br>אם עד 7 ימים מהרכישה תרגישי שזה לא מתאים לך<br><b>פשוט שלחי לי מייל ואני אחזיר לך את כל הכסף שלך בלי שאלות!</b></p>
    <div class="signed"><span class="sig">ספיר אזולאי</span><i></i></div>
@@ -2266,7 +2304,7 @@ html,body{overflow-x:clip!important}
 <section class="sec faq">
  <div class="wrap narrow">
   <h2 class="h2 rv">שאלות <span class="mk">שהרבה נשים</span> שואלות אותי</h2>
-  <div class="chat"><div class="chat-top" aria-hidden="true"><span class="cav"><img src="assets/sapir-face2.webp?v=8" alt=""></span><b>ספיר אזולאי</b></div><div class="chat-body"><div class="qa rv"><p class="b-q">ניסיתי כבר הכול ושום דבר לא עזר. למה זה יעבוד?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">כי עד היום ניסית לפתור משהו אחר. דיאטה מורידה שומן, ונפיחות היא לא שומן. הקורס מלמד אותך מה מנפח את הבטן שלך ואיך מורידים את זה. אני לא יכולה להבטיח לכל אחת אותה תוצאה, כי כל גוף שונה, ולכן יש לך 7 ימים להחזר כספי מלא.</span></p></div><div class="qa rv"><p class="b-q">זו עוד דיאטה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">לא. אין תפריט, אין ספירת קלוריות. את לומדת מה מנפח לך את הבטן, ומה עושים עם זה.</span></p></div><div class="qa rv"><p class="b-q">אני צריכה לוותר על מאכלים?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אין רשימת איסורים. תלמדי אילו מזונות משפיעים על הנפיחות, ואת בוחרת את הכלים שמתאימים לך.</span></p></div><div class="qa rv"><p class="b-q">אני במשקל תקין והבטן נפוחה. זה מתאים לי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">בהחלט. נפיחות לא תלויה במשקל. גם אני הייתי במשקל תקין וסבלתי ממנה כמעט כל יום, עד שלמדתי את הכלים והשיטות שאלמד אותך בקורס</span></p></div><div class="qa rv"><p class="b-q">אני רוצה גם לרדת במשקל. זה מתאים לי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">הקורס עצמו מטפל בנפיחות. ומיד אחרי הרכישה מחכה לך הדרכת וידאו על שמירה על חיטוב גם בתקופות לחוצות, הפחתת בולמוסים ויציאה ממעגל הדיאטות.</span></p></div><div class="qa rv"><p class="b-q">אני כבר אוכלת בריא ועדיין נפוחה. זה הגיוני?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">כן, וזה מאוד נפוץ. גם אוכל "בריא" יכול לנפח, ולכן הקורס מלמד אותך לזהות מה משפיע דווקא עליך.</span></p></div><div class="qa rv"><p class="b-q">הנפיחות שלי היא כל הזמן, לא רק אחרי אוכל.</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">המודול הראשון מלמד איך מבדילים בין נפיחות זמנית לנפיחות שנשארת איתך כל הזמן, ומה גורם לכל אחת מהן. חשוב: אם הנפיחות קבועה ומלווה בכאבים, בירידה במשקל או בשינוי ביציאות, קודם בודקים אצל רופא (צליאק, מעי רגיז וכו').</span></p></div><div class="qa rv"><p class="b-q">אני צריכה לקנות תוספים או מוצרים?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">לא. הקורס לא מבוסס על תוספים או אבקות, ולא צריך לקנות שום מוצר כדי ליישם אותו.</span></p></div><div class="qa rv"><p class="b-q">כמה זמן זה לוקח ביום?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">שיעור קצר ומשימה קצרצרה. הכול בקצב שלך, מתי שנוח לך.</span></p></div><div class="qa rv"><p class="b-q">מתי רואים תוצאות?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">הקורס בנוי ל-12 ימים, ומטרתו שכבר בתוכם תתחילי לראות תוצאות ראשונות. הקצב שונה מאישה לאישה, ולכן יש התנסות בסוף כל כלי: כדי שתראי מה עובד אצלך.</span></p></div><div class="qa rv"><p class="b-q">כמה זה עולה, ויש חיוב חודשי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אין חיוב חודשי. או 3 תשלומים של 99 ₪, או תשלום אחד של 247 ₪, וזהו. בלי מנוי ובלי תוספות.</span></p></div><div class="qa rv"><p class="b-q">מתי מתחילים, ולכמה זמן יש גישה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">מיד. השיעורים מגיעים למייל שלך תוך 60 שניות מהתשלום, והגישה לכל החיים.</span></p></div><div class="qa rv"><p class="b-q">מה אם אני מתחרטת?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אם בתוך 7 ימים מהרכישה תרגישי שזה לא מתאים לך, שלחי לי מייל ואחזיר לך את כל הכסף, בלי שאלות.</span></p></div><div class="qa rv"><p class="b-q">מה זו הדרכת הווידאו שמקבלים אחרי הרכישה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">מתנה ממני: איך לשמור על החיטוב גם בתקופות לחוצות, להפחית בולמוסים ולצאת ממעגל הדיאטות.</span></p></div></div></div>
+  <div class="chat"><div class="chat-top" aria-hidden="true"><span class="cav"><img src="assets/sapir-face2.webp?v=8" alt=""></span><b>ספיר אזולאי</b></div><div class="chat-body"><div class="qa rv"><p class="b-q">ניסיתי כבר הכול ושום דבר לא עזר. למה זה יעבוד?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">כי עד היום ניסית לפתור משהו אחר. דיאטה מורידה שומן, ונפיחות היא לא שומן. הקורס מלמד אותך מה מנפח את הבטן שלך ואיך מורידים את זה. אני לא יכולה להבטיח לכל אחת אותה תוצאה, כי כל גוף שונה, ולכן יש לך 7 ימים להחזר כספי מלא.</span></p></div><div class="qa rv"><p class="b-q">זו עוד דיאטה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">לא. אין תפריט, אין ספירת קלוריות. את לומדת מה מנפח לך את הבטן, ומה עושים עם זה.</span></p></div><div class="qa rv"><p class="b-q">אני צריכה לוותר על מאכלים?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אין רשימת איסורים. תלמדי אילו מזונות משפיעים על הנפיחות, ואת בוחרת את הכלים שמתאימים לך.</span></p></div><div class="qa rv"><p class="b-q">אני במשקל תקין והבטן נפוחה. זה מתאים לי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">בהחלט. נפיחות לא תלויה במשקל. גם אני הייתי במשקל תקין וסבלתי ממנה כמעט כל יום, עד שלמדתי את הכלים והשיטות שאלמד אותך בקורס.</span></p></div><div class="qa rv"><p class="b-q">אני רוצה גם לרדת במשקל. זה מתאים לי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">הקורס עצמו מטפל בנפיחות. ומיד אחרי הרכישה מחכה לך הדרכת וידאו על שמירה על חיטוב גם בתקופות לחוצות, הפחתת בולמוסים ויציאה ממעגל הדיאטות.</span></p></div><div class="qa rv"><p class="b-q">אני כבר אוכלת בריא ועדיין נפוחה. זה הגיוני?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">כן, וזה מאוד נפוץ. גם אוכל ״בריא״ יכול לנפח, ולכן הקורס מלמד אותך לזהות מה משפיע דווקא עליך.</span></p></div><div class="qa rv"><p class="b-q">הנפיחות שלי היא כל הזמן, לא רק אחרי אוכל.</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">המודול הראשון מלמד איך מבדילים בין נפיחות זמנית לנפיחות שנשארת איתך כל הזמן, ומה גורם לכל אחת מהן. חשוב: אם הנפיחות קבועה ומלווה בכאבים, בירידה במשקל או בשינוי ביציאות, קודם בודקים אצל רופא (צליאק, מעי רגיז וכו').</span></p></div><div class="qa rv"><p class="b-q">אני צריכה לקנות תוספים או מוצרים?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">לא. הקורס לא מבוסס על תוספים או אבקות, ולא צריך לקנות שום מוצר כדי ליישם אותו.</span></p></div><div class="qa rv"><p class="b-q">כמה זמן זה לוקח ביום?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">שיעור קצר ומשימה קצרצרה. הכול בקצב שלך, מתי שנוח לך.</span></p></div><div class="qa rv"><p class="b-q">מתי רואים תוצאות?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">הקורס בנוי ל-12 ימים, ומטרתו שכבר בתוכם תתחילי לראות תוצאות ראשונות. הקצב שונה מאישה לאישה, ולכן יש התנסות בסוף כל כלי: כדי שתראי מה עובד אצלך.</span></p></div><div class="qa rv"><p class="b-q">כמה זה עולה, ויש חיוב חודשי?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אין חיוב חודשי. או 3 תשלומים של 99 ₪, או תשלום אחד של 247 ₪, וזהו. בלי מנוי ובלי תוספות.</span></p></div><div class="qa rv"><p class="b-q">מתי מתחילים, ולכמה זמן יש גישה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">מיד. השיעורים מגיעים למייל שלך תוך 60 שניות מהתשלום, והגישה לכל החיים.</span></p></div><div class="qa rv"><p class="b-q">מה אם אני מתחרטת?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">אם בתוך 7 ימים מהרכישה תרגישי שזה לא מתאים לך, שלחי לי מייל ואחזיר לך את כל הכסף, בלי שאלות.</span></p></div><div class="qa rv"><p class="b-q">מה זו הדרכת הווידאו שמקבלים אחרי הרכישה?</p><p class="b-a"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">מתנה ממני: איך לשמור על החיטוב גם בתקופות לחוצות, להפחית בולמוסים ולצאת ממעגל הדיאטות.</span></p></div></div></div>
   <div class="ctabox final rv"><a class="btn" href="#offer">כן, אני רוצה בטן שטוחה ולא נפוחה תוך 12 יום<i></i></a><ul class="micro"><li>גישה מיידית למייל, תוך 60 שניות מהתשלום</li><li>החזר כספי מלא תוך 7 ימים, בלי שאלות</li></ul></div>
  </div>
 </section>
@@ -2395,7 +2433,7 @@ if(pl){const ps=$$('.x-pstack p',pl),cs=$$('.x-pviz .chip',pl),nb=pl.querySelect
 }
 /* story path progress */
 const path=document.querySelector('.path');
-if(path){const up=()=>{const r=path.getBoundingClientRect();let k=(innerHeight*.6-r.top)/r.height;path.style.setProperty('--pp',Math.max(0,Math.min(1,k)).toFixed(3))};addEventListener('scroll',up,{passive:true});up()}
+if(path){let cur=0,tg=0,raf=0;const tick=()=>{cur+=(tg-cur)*.14;if(Math.abs(tg-cur)<.0005)cur=tg;path.style.setProperty('--pp',cur.toFixed(4));raf=cur!==tg?requestAnimationFrame(tick):0};const up=()=>{const r=path.getBoundingClientRect();tg=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));if(!raf)raf=requestAnimationFrame(tick)};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* 1,000 women dots */
 $$('.ab-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*45))));
 
@@ -2473,5 +2511,19 @@ const items=qs.map(q=>{const t=q.querySelector('.b-a .txt');if(!t)return null;co
  return {a:q.querySelector('.b-a'),ws,done:0}}).filter(Boolean);
 function upd(){const vh=innerHeight;items.forEach(it=>{if(it.done>=it.ws.length)return;const r=it.a.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh*.98-r.top)/(vh*.32)));const n=Math.ceil(p*it.ws.length);for(let i=it.done;i<n;i++)it.ws[i].classList.add('on');it.done=Math.max(it.done,n)})}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+
+;(function(){if(!document.body.classList.contains('mix'))return;const h=document.querySelector('.hero');if(!h||!matchMedia('(min-width:821px) and (hover:hover)').matches)return;
+['b1','b2','b3','b4'].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
+const bl=[...h.querySelectorAll('.hx-blob')],dp=[38,-26,52,-34],lns=[...h.querySelectorAll('h1 .ln')],cal=h.querySelector('.n12c .cal'),cta=h.querySelector('.cta');
+let tx=0,ty=0,cx=0,cy=0,raf=0;
+function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+ bl.forEach((b,i)=>b.style.transform=`translate(${(cx*dp[i]).toFixed(1)}px,${(cy*dp[i]).toFixed(1)}px)`);
+ lns.forEach((l,i)=>l.style.transform=`translate(${(cx*(i?-8:6)).toFixed(1)}px,${(cy*(i?-4:3)).toFixed(1)}px)`);
+ if(cal)cal.style.transform=`perspective(500px) rotateY(${(cx*-22).toFixed(1)}deg) rotateX(${(cy*16).toFixed(1)}deg)`;
+ raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001?requestAnimationFrame(loop):0}
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--mx',(x*100).toFixed(1)+'%');h.style.setProperty('--my',(y*100).toFixed(1)+'%');tx=x*2-1;ty=y*2-1;
+ if(cta){const c=cta.getBoundingClientRect(),dx=e.clientX-(c.left+c.width/2),dy=e.clientY-(c.top+c.height/2),dd=Math.hypot(dx,dy);cta.style.transform=dd<180?`translate(${(dx*.18).toFixed(1)}px,${(dy*.25).toFixed(1)}px)`:''}
+ if(!raf)raf=requestAnimationFrame(loop)});
+h.addEventListener('pointerleave',()=>{tx=0;ty=0;if(cta)cta.style.transform='';if(!raf)raf=requestAnimationFrame(loop)})})();
 </script>
 </body></html>

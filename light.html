@@ -427,7 +427,7 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 .btn,.cta{white-space:nowrap;max-width:100%}
 @media (max-width:860px){.btn .bt{display:none}.btn{font-size:1rem}}
 @media (max-width:860px){.btn:not(.sticky .btn){gap:.55rem;padding:.4rem 1rem .4rem .4rem!important;max-width:100%}.btn i{width:2.3rem;height:2.3rem}}
-
+.tring{position:absolute;inset:0;animation:spin 26s linear infinite;font-family:var(--head);font-weight:800;font-size:12.5px;color:var(--acc)}.tring i{position:absolute;left:50%;top:5%;height:45%;width:1.2em;margin-left:-.6em;transform-origin:50% 100%;rotate:var(--a);text-align:center;font-style:normal;line-height:1}@media (prefers-reduced-motion:reduce){.tring{animation:none}}
 /* ===== LIGHT (bento) upgrades ===== */
 /* course: modules become a sticky stack of wide cards */
 .mods{display:block}
@@ -852,12 +852,12 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
 /* shout line: centered, big, write-on reveal */
 .price .short.shout{display:block;text-align:center;margin:clamp(2.2rem,5vh,3.4rem) auto clamp(1.6rem,4vh,2.6rem);font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.05;color:var(--plum,#35162F);opacity:1;transform:none}
 .shout .sh-a{display:block;font-size:.62em;color:var(--coral,#E8384F);opacity:0;transform:translateY(18px) rotate(-3deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.3,1)}
-.shout .sh-b{position:relative;display:inline-block;clip-path:inset(-20% 0 -40% 100%);transition:clip-path 1.3s .35s cubic-bezier(.65,0,.25,1)}
+.shout .sh-b{position:relative;display:inline-block;clip-path:inset(-20% 0 -90% 100%);transition:clip-path 1.3s .35s cubic-bezier(.65,0,.25,1)}
 .shout em{font-style:normal;color:var(--coral,#E8384F)}
-.shout .sh-ul{position:absolute;right:0;left:0;bottom:-.18em;width:100%;height:.32em;overflow:visible}
+.shout .sh-ul{position:absolute;right:0;left:0;bottom:-.46em;width:100%;height:.32em;overflow:visible}
 .shout .sh-ul path{fill:none;stroke:var(--sun,#FFD76A);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s 1.55s cubic-bezier(.6,0,.3,1)}
 .shout.in .sh-a{opacity:1;transform:none}
-.shout.in .sh-b{clip-path:inset(-20% 0 -40% 0);animation:shpop .5s 1.6s cubic-bezier(.3,1.6,.4,1)}
+.shout.in .sh-b{clip-path:inset(-20% 0 -90% 0);animation:shpop .5s 1.6s cubic-bezier(.3,1.6,.4,1)}
 .shout.in .sh-ul path{stroke-dashoffset:0}
 @keyframes shpop{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.shout .sh-a,.shout .sh-b{opacity:1;transform:none;clip-path:none}.shout .sh-ul path{stroke-dashoffset:0}}
@@ -868,6 +868,7 @@ details p{padding:0 0 1.3rem;color:var(--muted)}
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M52 30c30-22 86-24 116 6s36 84 14 118-74 46-112 36S14 152 10 116 22 52 52 30z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .ab2-stage .ab2-fr img.ab2-body{position:absolute;inset:auto;left:0;top:5%;width:100%;height:auto;object-fit:initial!important;-webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important}
 .ab2-blob.b2{left:0;top:9%;width:96%;height:92%}
+.path:after{height:calc(100% - 40px)!important;transform:scaleY(var(--pp,0));transform-origin:50% 0;will-change:transform}
 
 /* ===== FX layer: shared simulations + motion ===== */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -1306,7 +1307,7 @@ html,body{overflow-x:clip!important}
 <section class="sec guar">
  <div class="wrap narrow">
   <div class="cert-wrap rv"><span class="glass g1" aria-hidden="true"></span><span class="glass g2" aria-hidden="true"></span><div class="cert"><span class="ribbon" aria-hidden="true"></span><span class="stamp" aria-hidden="true">✓</span>
-   <div class="seal"><svg viewBox="0 0 120 120"><defs><path id="sl" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#sl">החזר כספי מלא · 7 ימים · החזר כספי מלא · 7 ימים · </textPath></text></svg><b>100%</b></div>
+   <div class="seal"><span class="tring" aria-hidden="true"><i style="--a:0.00deg">ה</i><i style="--a:-7.20deg">ח</i><i style="--a:-14.40deg">ז</i><i style="--a:-21.60deg">ר</i><i style="--a:-28.80deg">&nbsp;</i><i style="--a:-36.00deg">כ</i><i style="--a:-43.20deg">ס</i><i style="--a:-50.40deg">פ</i><i style="--a:-57.60deg">י</i><i style="--a:-64.80deg">&nbsp;</i><i style="--a:-72.00deg">מ</i><i style="--a:-79.20deg">ל</i><i style="--a:-86.40deg">א</i><i style="--a:-93.60deg">&nbsp;</i><i style="--a:-100.80deg">·</i><i style="--a:-108.00deg">&nbsp;</i><i style="--a:-115.20deg">7</i><i style="--a:-122.40deg">&nbsp;</i><i style="--a:-129.60deg">י</i><i style="--a:-136.80deg">מ</i><i style="--a:-144.00deg">י</i><i style="--a:-151.20deg">ם</i><i style="--a:-158.40deg">&nbsp;</i><i style="--a:-165.60deg">·</i><i style="--a:-172.80deg">&nbsp;</i><i style="--a:-180.00deg">ה</i><i style="--a:-187.20deg">ח</i><i style="--a:-194.40deg">ז</i><i style="--a:-201.60deg">ר</i><i style="--a:-208.80deg">&nbsp;</i><i style="--a:-216.00deg">כ</i><i style="--a:-223.20deg">ס</i><i style="--a:-230.40deg">פ</i><i style="--a:-237.60deg">י</i><i style="--a:-244.80deg">&nbsp;</i><i style="--a:-252.00deg">מ</i><i style="--a:-259.20deg">ל</i><i style="--a:-266.40deg">א</i><i style="--a:-273.60deg">&nbsp;</i><i style="--a:-280.80deg">·</i><i style="--a:-288.00deg">&nbsp;</i><i style="--a:-295.20deg">7</i><i style="--a:-302.40deg">&nbsp;</i><i style="--a:-309.60deg">י</i><i style="--a:-316.80deg">מ</i><i style="--a:-324.00deg">י</i><i style="--a:-331.20deg">ם</i><i style="--a:-338.40deg">&nbsp;</i><i style="--a:-345.60deg">·</i><i style="--a:-352.80deg">&nbsp;</i></span><b>100%</b></div>
    <h2 class="h2">אחריות קלה וברורה!</h2>
    <p>אני בטוחה ב-100% בקורס הזה, ולכן הנה האחריות שלי<br>אם עד 7 ימים מהרכישה תרגישי שזה לא מתאים לך<br><b>פשוט שלחי לי מייל ואני אחזיר לך את כל הכסף שלך בלי שאלות!</b></p>
    <div class="signed"><span class="sig">ספיר אזולאי</span><i></i></div>
@@ -1452,7 +1453,7 @@ if(pl){const ps=$$('.x-pstack p',pl),cs=$$('.x-pviz .chip',pl),nb=pl.querySelect
 }
 /* story path progress */
 const path=document.querySelector('.path');
-if(path){const up=()=>{const r=path.getBoundingClientRect();let k=(innerHeight*.6-r.top)/r.height;path.style.setProperty('--pp',Math.max(0,Math.min(1,k)).toFixed(3))};addEventListener('scroll',up,{passive:true});up()}
+if(path){let cur=0,tg=0,raf=0;const tick=()=>{cur+=(tg-cur)*.14;if(Math.abs(tg-cur)<.0005)cur=tg;path.style.setProperty('--pp',cur.toFixed(4));raf=cur!==tg?requestAnimationFrame(tick):0};const up=()=>{const r=path.getBoundingClientRect();tg=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));if(!raf)raf=requestAnimationFrame(tick)};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* 1,000 women dots */
 $$('.ab-dots').forEach(d=>onIn(d,()=>$$('i',d).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*45))));
 
@@ -1530,5 +1531,19 @@ const items=qs.map(q=>{const t=q.querySelector('.b-a .txt');if(!t)return null;co
  return {a:q.querySelector('.b-a'),ws,done:0}}).filter(Boolean);
 function upd(){const vh=innerHeight;items.forEach(it=>{if(it.done>=it.ws.length)return;const r=it.a.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh*.98-r.top)/(vh*.32)));const n=Math.ceil(p*it.ws.length);for(let i=it.done;i<n;i++)it.ws[i].classList.add('on');it.done=Math.max(it.done,n)})}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+
+;(function(){if(!document.body.classList.contains('mix'))return;const h=document.querySelector('.hero');if(!h||!matchMedia('(min-width:821px) and (hover:hover)').matches)return;
+['b1','b2','b3','b4'].forEach(c=>{const d=document.createElement('i');d.className='hx-blob '+c;d.setAttribute('aria-hidden','true');h.appendChild(d)});
+const bl=[...h.querySelectorAll('.hx-blob')],dp=[38,-26,52,-34],lns=[...h.querySelectorAll('h1 .ln')],cal=h.querySelector('.n12c .cal'),cta=h.querySelector('.cta');
+let tx=0,ty=0,cx=0,cy=0,raf=0;
+function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+ bl.forEach((b,i)=>b.style.transform=`translate(${(cx*dp[i]).toFixed(1)}px,${(cy*dp[i]).toFixed(1)}px)`);
+ lns.forEach((l,i)=>l.style.transform=`translate(${(cx*(i?-8:6)).toFixed(1)}px,${(cy*(i?-4:3)).toFixed(1)}px)`);
+ if(cal)cal.style.transform=`perspective(500px) rotateY(${(cx*-22).toFixed(1)}deg) rotateX(${(cy*16).toFixed(1)}deg)`;
+ raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001?requestAnimationFrame(loop):0}
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--mx',(x*100).toFixed(1)+'%');h.style.setProperty('--my',(y*100).toFixed(1)+'%');tx=x*2-1;ty=y*2-1;
+ if(cta){const c=cta.getBoundingClientRect(),dx=e.clientX-(c.left+c.width/2),dy=e.clientY-(c.top+c.height/2),dd=Math.hypot(dx,dy);cta.style.transform=dd<180?`translate(${(dx*.18).toFixed(1)}px,${(dy*.25).toFixed(1)}px)`:''}
+ if(!raf)raf=requestAnimationFrame(loop)});
+h.addEventListener('pointerleave',()=>{tx=0;ty=0;if(cta)cta.style.transform='';if(!raf)raf=requestAnimationFrame(loop)})})();
 </script>
 </body></html>
