@@ -1912,7 +1912,7 @@ html,body{overflow-x:clip!important}
 /* mobile hero: big punchy quotes instead of tiny screenshots */
 .mix .hq{display:none}
 @media (max-width:820px){
- .mix .hero .ocard,.mix .hero .hfan{display:none!important}
+ .mix .hero .hfan{display:none!important}
  .mix .hq{display:block;position:absolute;left:4%;right:4%;bottom:16%;z-index:6;height:150px;pointer-events:none}
  .mix .hqi{position:absolute;inset:auto 0 0 0;margin:0;background:#fff;border-radius:20px 20px 20px 6px;padding:14px 16px 12px;box-shadow:0 22px 44px -18px rgba(53,22,47,.55),0 0 0 1px rgba(53,22,47,.06);opacity:0;transform:translateY(24px) scale(.92);transition:opacity .45s,transform .6s cubic-bezier(.2,1.4,.3,1)}
  .mix .hqi:nth-child(even){border-radius:20px 20px 6px 20px}
@@ -2163,6 +2163,14 @@ html,body{overflow-x:clip!important}
  .mix .hero .hlbl em{background:none!important;padding:0!important;border-radius:0!important;color:#E8384F!important;font-family:var(--hand)!important;font-weight:400!important;font-size:1.5rem!important;line-height:1;align-self:start}
  .mix .hero .hlbl:before{content:"";position:absolute;top:-9px;right:22px;width:54px;height:18px;background:rgba(255,215,106,.85);rotate:-4deg;border-radius:2px}
 }
+
+/* mobile hero wow: the WhatsApp testimonials keep flowing out from behind Sapir, like on desktop */
+@media (max-width:820px){
+ .mix .hero .horb{z-index:1;overflow:visible}
+ .mix .hero .ocard{width:clamp(138px,40vw,190px);margin:calc(clamp(138px,40vw,190px) * -.625) 0 0 calc(clamp(138px,40vw,190px) * -.5);top:46%;border-radius:14px;box-shadow:0 22px 40px -20px rgba(53,22,47,.55),0 0 0 1px rgba(53,22,47,.08)}
+ .mix .hero .hsap{z-index:2}
+}
+ @media (max-width:820px) and (max-height:700px){.mix .hero .ocard{top:56%}}
 
 </style></head><body class="light mix">
 <div class="belt" aria-hidden="true"><b></b></div>
@@ -2595,15 +2603,15 @@ if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 ;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
 ;(function(){const st=document.querySelector('.hst'),cs=[...document.querySelectorAll('.ocard')];if(!st||!cs.length)return;
-const MX=document.body.classList.contains('mix');if(MX){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
+const MX=document.body.classList.contains('mix');if(MX&&innerWidth>820){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
 const N=cs.length,half=Math.ceil(N/2),T=MX?22000:28000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
 function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidth,mob=W<820;
- const Rx=W/2-cw*(mob?.15:.35),Ry=H*(mob?.18:.32);
+ const Rx=W/2-cw*(mob?.52:.35),Ry=H*(mob?.3:.32);
  cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
   const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
   const x=side*Rx*sx,y=-Ry*(1-Math.cos(th));
   const sc=.72+.28*Math.min(1,sx*1.15);
-  const ss=t=>t*t*(3-2*t),op=MX?(p<.04?0:p<.14?ss((p-.04)/.1):p>.82?ss(Math.max(0,(1-p)/.18)):1):(p<.14?0:p<.3?ss((p-.14)/.16):p>.7?ss(Math.max(0,(1-p)/.3)):1);
+  const ss=t=>t*t*(3-2*t),op=MX&&mob?(p<.05?0:p<.2?ss((p-.05)/.15):p>.6?ss(Math.max(0,(.86-p)/.26)):1):MX?(p<.04?0:p<.14?ss((p-.04)/.1):p>.82?ss(Math.max(0,(1-p)/.18)):1):(p<.14?0:p<.3?ss((p-.14)/.16):p>.7?ss(Math.max(0,(1-p)/.3)):1);
   c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*3*sx).toFixed(2)}deg)`;c.style.filter='none';
   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(sx*10)});
  if(!red)requestAnimationFrame(frame)}
