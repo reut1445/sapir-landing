@@ -253,3 +253,17 @@ body.sapir-lp .foot .ty-home:hover{transform:translateY(-3px)}
  body.sapir-lp .ty-h1 .g{white-space:nowrap}
  body.sapir-lp .ty-steps li{padding:14px 10px}
 }
+
+/* centered text columns everywhere + extra CTAs + sticky */
+body.sapir-lp .ty-hero-txt,body.sapir-lp .ty-web-txt,body.sapir-lp .ty-reg-txt{text-align:center;display:flex;flex-direction:column;align-items:center}
+body.sapir-lp .ty-lead,body.sapir-lp .ty-web-h,body.sapir-lp .ty-reg-txt .h2,body.sapir-lp .ty-reg-txt .lead{margin-inline:auto}
+body.sapir-lp .ty-logo .logo{margin-inline:auto}
+body.sapir-lp .ty-mail{border:0;padding:0;text-align:center}
+body.sapir-lp .ty-mail b{background:linear-gradient(transparent 55%,#ffd76a 55%)}
+body.sapir-lp .ty-pills{justify-content:center}
+body.sapir-lp .ty-web-txt .btn,body.sapir-lp .ty-cta .btn{display:flex;justify-content:center;width:100%}
+body.sapir-lp .ty-cta{display:flex;justify-content:center;margin-top:clamp(34px,5vw,56px)}
+body.sapir-lp .ty-stkjs{display:none}
+body.sapir-lp .sticky.ty-stk{display:block;left:50%;right:auto;bottom:18px;width:max-content;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+body.sapir-lp .sticky.ty-stk.show{transform:translate(-50%,0)}
+@media (max-width:860px){body.sapir-lp .sticky.ty-stk{left:12px;right:12px;width:auto;transform:translateY(160%)}body.sapir-lp .sticky.ty-stk.show{transform:none}}
