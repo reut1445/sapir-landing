@@ -1491,15 +1491,15 @@ if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 ;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
 ;(function(){const st=document.querySelector('.hst'),cs=[...document.querySelectorAll('.ocard')];if(!st||!cs.length)return;
-const MX=document.body.classList.contains('mix');if(MX){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
+const MX=document.body.classList.contains('mix');if(MX&&innerWidth>820){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
 const N=cs.length,half=Math.ceil(N/2),T=MX?22000:28000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
 function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidth,mob=W<820;
- const Rx=W/2-cw*(mob?.15:.35),Ry=H*(mob?.18:.32);
+ const Rx=W/2-cw*(mob?.52:.35),Ry=H*(mob?.3:.32);
  cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
   const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
   const x=side*Rx*sx,y=-Ry*(1-Math.cos(th));
   const sc=.72+.28*Math.min(1,sx*1.15);
-  const ss=t=>t*t*(3-2*t),op=MX?(p<.04?0:p<.14?ss((p-.04)/.1):p>.82?ss(Math.max(0,(1-p)/.18)):1):(p<.14?0:p<.3?ss((p-.14)/.16):p>.7?ss(Math.max(0,(1-p)/.3)):1);
+  const ss=t=>t*t*(3-2*t),op=MX&&mob?(p<.05?0:p<.2?ss((p-.05)/.15):p>.6?ss(Math.max(0,(.86-p)/.26)):1):MX?(p<.04?0:p<.14?ss((p-.04)/.1):p>.82?ss(Math.max(0,(1-p)/.18)):1):(p<.14?0:p<.3?ss((p-.14)/.16):p>.7?ss(Math.max(0,(1-p)/.3)):1);
   c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(side*3*sx).toFixed(2)}deg)`;c.style.filter='none';
   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(sx*10)});
  if(!red)requestAnimationFrame(frame)}
