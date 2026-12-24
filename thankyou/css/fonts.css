@@ -1,0 +1,46 @@
+/*
+ * Sapir Landing - self-hosted fonts
+ * Brand: plum #35162F, coral #E8384F, sun #FFD76A, cream #FFF8F0.
+ */
+@font-face {
+  font-family: Polin;
+  src: url(../fonts/polb.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Polin;
+  src: url(../fonts/polr.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Polin;
+  src: url(../fonts/polt.woff2) format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Futurism;
+  src: url(../fonts/futb.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Futurism;
+  src: url(../fonts/futr.woff2) format("woff2");
+  font-weight: 300 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Horev;
+  src: url(../fonts/horev.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hand;
+  src: url(../fonts/oh-odeya.woff2) format("woff2");
+  size-adjust: 150%;
+  font-display: swap;
+}
