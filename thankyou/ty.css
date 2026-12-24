@@ -87,10 +87,7 @@ body.sapir-lp .ty-lap-base:before{content:"";position:absolute;top:0;left:50%;wi
 body.sapir-lp .ty-path-p{text-align:center;max-width:44ch;margin:0 auto clamp(40px,7vh,70px);font-size:clamp(1.1rem,1.4vw,1.3rem)}
 body.sapir-lp .ty-steps{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,28px);max-width:1050px;position:relative;align-items:end}
 body.sapir-lp .ty-steps li{position:relative;background:#f6edf1;border-radius:26px;padding:24px 18px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-body.sapir-lp .ty-steps li:nth-child(1){min-height:150px}
-body.sapir-lp .ty-steps li:nth-child(2){min-height:190px}
-body.sapir-lp .ty-steps li:nth-child(3){min-height:230px}
-body.sapir-lp .ty-steps li:nth-child(4){min-height:270px;background:#35162f;color:#fff8f0}
+body.sapir-lp .ty-steps li:nth-child(4){background:#35162f;color:#fff8f0}
 body.sapir-lp .ty-steps b{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.2;margin-top:auto}
 body.sapir-lp .ty-stn{width:3.4rem;height:3.4rem;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--num);font-size:1.7rem;color:#35162f;box-shadow:var(--sh)}
 body.sapir-lp .ty-steps li:nth-child(4) .ty-stn{background:#ffd76a}
@@ -173,7 +170,6 @@ body.sapir-lp .ty-wa.w3{bottom:-30px;inset-inline-start:-110px}
   body.sapir-lp .ty-chat{width:62%}
   body.sapir-lp .ty-chat p:nth-child(3){display:none}
   body.sapir-lp .ty-steps{grid-template-columns:1fr 1fr}
-  body.sapir-lp .ty-steps li{min-height:0!important}
   body.sapir-lp .ty-cards{grid-template-columns:1fr;gap:30px}
   body.sapir-lp .ty-card{grid-template-columns:96px 1fr;padding:24px 18px 20px}
   body.sapir-lp .ty-slots{gap:8px}
@@ -187,3 +183,73 @@ body.sapir-lp .ty-wa.w3{bottom:-30px;inset-inline-start:-110px}
   body.sapir-lp .ty-card img{width:110px}
 }
 @media (prefers-reduced-motion:reduce){body.sapir-lp .ty-notif,body.sapir-lp .ty-submit:after,body.sapir-lp .ty-play,body.sapir-lp .ty-h1 .g{animation:none}}
+
+/* ---------- Fluent Forms skin (plugin CSS is dequeued on landing pages, so this is the whole look) ---------- */
+body.sapir-lp .ty-form-card .fluentform{direction:rtl;text-align:right}
+body.sapir-lp .ty-form-card .fluentform fieldset{display:flex;flex-direction:column;gap:12px}
+body.sapir-lp .ty-form-card .ff-el-group{margin:0}
+body.sapir-lp .ty-form-card .ff-el-input--label{margin:0 0 10px}
+body.sapir-lp .ty-form-card .ff-el-input--label label{font-weight:700;font-size:1.1rem;color:#35162f}
+body.sapir-lp .ty-form-card .ty-ff-slots .ff-el-input--content{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body.sapir-lp .ty-form-card .ty-ff-slots .ff-el-form-check{margin:0}
+body.sapir-lp .ty-form-card .ty-ff-slots .ff-el-form-check-label{display:block;cursor:pointer;margin:0;position:relative}
+body.sapir-lp .ty-form-card .ty-ff-slots input{position:absolute;opacity:0;pointer-events:none}
+body.sapir-lp .ty-form-card .ty-ff-slots span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;border:2px solid #eadde3;border-radius:18px;padding:10px 8px;background:#fff;font-weight:700;font-size:1rem;line-height:1.25;color:#35162f;transition:.25s}
+body.sapir-lp .ty-form-card .ty-ff-slots input:checked+span{border-color:#35162f;background:#35162f;color:#ffd76a}
+body.sapir-lp .ty-form-card .ty-ff-slots input:focus-visible+span{outline:3px solid #e8384f;outline-offset:2px}
+body.sapir-lp .ty-form-card .ff-el-form-control{width:100%;font:inherit;font-size:16px;color:#35162f;background:#fff;border:2px solid #eadde3;border-radius:16px;padding:14px 18px;text-align:right;direction:rtl;outline:0;box-shadow:none;transition:border-color .2s;height:auto}
+body.sapir-lp .ty-form-card .ff-el-form-control:focus{border-color:#35162f}
+body.sapir-lp .ty-form-card .ff-el-form-control::placeholder{color:#8a6b7a}
+body.sapir-lp .ty-form-card .ff-el-is-error .ff-el-form-control{border-color:#e8384f}
+body.sapir-lp .ty-form-card .error,body.sapir-lp .ty-form-card .text-danger{color:#e8384f;font-size:.85rem;margin-top:4px}
+body.sapir-lp .ty-form-card .ff_tc_label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.45;color:#6b4a5c;cursor:pointer;margin:0}
+body.sapir-lp .ty-form-card .ff_tc_checkbox input{width:20px;height:20px;margin:2px 0 0;accent-color:#e8384f}
+body.sapir-lp .ty-form-card .ff_t_c{flex:1}
+body.sapir-lp .ty-form-card .ff_submit_btn_wrapper{margin-top:6px}
+body.sapir-lp .ty-form-card .ff-btn-submit{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;border:0;cursor:pointer;background:#e8384f!important;color:#fff8f0!important;font-family:var(--head);font-weight:700;font-size:clamp(1.05rem,1.3vw,1.22rem);padding:.55rem 1.9rem .55rem .55rem;border-radius:99px;box-shadow:var(--cta-sh);position:relative;overflow:hidden;transition:transform .3s;line-height:1.25;min-height:4rem}
+body.sapir-lp .ty-form-card .ff-btn-submit:before{content:"";order:2;flex:none;width:2.9rem;height:2.9rem;border-radius:50%;background:#fff8f0 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8384f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5M11 6l-6 6 6 6'/></svg>") center/16px no-repeat}
+body.sapir-lp .ty-form-card .ff-btn-submit:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:ty_shine 3.2s ease-in-out infinite}
+body.sapir-lp .ty-form-card .ff-btn-submit:hover{transform:translateY(-3px)}
+body.sapir-lp .ty-form-card .ff-message-success{border:0;box-shadow:none;background:#35162f;color:#fff8f0;border-radius:24px;padding:28px;font-size:1.15rem;text-align:center}
+body.sapir-lp .ty-form-card .ff-message-success strong{color:#ffd76a}
+body.sapir-lp .ty-form-card .ff_screen_reader_title{position:absolute!important}
+@media (max-width:820px){body.sapir-lp .ty-form-card .ty-ff-slots .ff-el-input--content{gap:8px}body.sapir-lp .ty-form-card .ty-ff-slots span{font-size:.9rem;min-height:58px}}
+
+/* steps: equal tiles + animated hand-drawn icons */
+body.sapir-lp .ty-steps{align-items:stretch}
+body.sapir-lp .ty-steps li{aspect-ratio:1/1;justify-content:center;padding:18px 14px;color:#35162f;gap:10px}
+body.sapir-lp .ty-steps li:nth-child(4){color:#fff8f0}
+body.sapir-lp .ty-steps b{margin-top:0}
+body.sapir-lp .ty-stn{position:absolute;top:12px;inset-inline-start:12px;width:2.3rem;height:2.3rem;font-size:1.15rem}
+body.sapir-lp .ty-steps .is-done .ty-stn i{width:.5rem;height:.9rem;border-width:0 3px 3px 0}
+body.sapir-lp .ty-ic{width:clamp(64px,7vw,96px);height:auto;overflow:visible}
+body.sapir-lp .ty-ic *{transform-box:fill-box}
+body.sapir-lp .ty-ic1 .a-bal{transform-origin:50% 100%;animation:ty_bal 3.2s ease-in-out infinite}
+body.sapir-lp .ty-ic1 .a-air path{animation:ty_air 3.2s ease-in-out infinite;opacity:0}
+body.sapir-lp .ty-ic1 .a-air path:nth-child(2){animation-delay:.15s}
+body.sapir-lp .ty-ic1 .a-air path:nth-child(3){animation-delay:.3s}
+body.sapir-lp .ty-ic2 .a-tape{transform-origin:0 50%;animation:ty_tape 3s ease-in-out infinite}
+body.sapir-lp .ty-ic2 .a-spin{transform-origin:50% 100%;animation:ty_spin 3s ease-in-out infinite}
+body.sapir-lp .ty-ic3 .a-lid{transform-origin:0% 100%;animation:ty_lid 2.8s ease-in-out infinite}
+body.sapir-lp .ty-ic4 .a-loop{transform-origin:50% 50%;animation:ty_loop 6s linear infinite}
+body.sapir-lp .ty-ic4 .a-out{stroke-dasharray:40;animation:ty_out 3s ease-in-out infinite}
+body.sapir-lp .ty-ic4 .a-head{animation:ty_head 3s ease-in-out infinite}
+@keyframes ty_bal{0%,15%{transform:scale(1)}55%,70%{transform:scale(.72,.76) translateY(4px)}100%{transform:scale(1)}}
+@keyframes ty_air{0%,20%{opacity:0;transform:translateX(-6px)}40%{opacity:1}65%{opacity:0;transform:translateX(6px)}100%{opacity:0}}
+@keyframes ty_tape{0%,10%{transform:scaleX(.25)}50%,70%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
+@keyframes ty_spin{0%,10%{transform:rotate(0)}50%,70%{transform:rotate(200deg)}100%{transform:rotate(0)}}
+@keyframes ty_lid{0%,40%{transform:rotate(0)}52%{transform:rotate(-16deg) translateY(-4px)}62%{transform:rotate(0)}68%{transform:rotate(-4deg)}74%,100%{transform:rotate(0)}}
+@keyframes ty_loop{to{transform:rotate(-360deg)}}
+@keyframes ty_out{0%,15%{stroke-dashoffset:40}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:40}}
+@keyframes ty_head{0%,45%{opacity:0}55%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){body.sapir-lp .ty-ic *{animation:none!important}body.sapir-lp .ty-ic1 .a-air path{opacity:1}}
+/* footer logo = link back to the landing page */
+body.sapir-lp .foot .ty-home{display:inline-block;transition:transform .3s}
+body.sapir-lp .foot .ty-home:hover{transform:translateY(-3px)}
+/* mobile hero title: big "מזל טוב!", second line smaller on one row */
+@media (max-width:820px){
+ body.sapir-lp .ty-h1,body.sapir-lp .ty-h1 .elementor-heading-title{font-size:min(8.4vw,40px);line-height:1.15}
+ body.sapir-lp .ty-h1::first-line,body.sapir-lp .ty-h1 .elementor-heading-title::first-line{font-size:min(17vw,80px);line-height:1}
+ body.sapir-lp .ty-h1 .g{white-space:nowrap}
+ body.sapir-lp .ty-steps li{padding:14px 10px}
+}
