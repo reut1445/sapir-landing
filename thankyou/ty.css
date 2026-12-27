@@ -267,3 +267,48 @@ body.sapir-lp .ty-stkjs{display:none}
 body.sapir-lp .sticky.ty-stk{display:block;left:50%;right:auto;bottom:18px;width:max-content;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
 body.sapir-lp .sticky.ty-stk.show{transform:translate(-50%,0)}
 @media (max-width:860px){body.sapir-lp .sticky.ty-stk{left:12px;right:12px;width:auto;transform:translateY(160%)}body.sapir-lp .sticky.ty-stk.show{transform:none}}
+
+/* ---------- compact hero + STOP block in the first screen (agency notes 27.12) ---------- */
+body.sapir-lp .ty-hero{padding:clamp(18px,3vh,32px) 0 clamp(40px,6vh,70px)}
+body.sapir-lp .ty-hero-in{grid-template-columns:1fr 1fr;row-gap:clamp(18px,3vh,34px);align-items:center}
+body.sapir-lp .ty-logo .logo{width:clamp(70px,6vw,88px);margin:0 auto clamp(12px,2vh,20px)}
+body.sapir-lp .ty-done{margin-bottom:.8rem;font-size:.88rem}
+body.sapir-lp .ty-h1,body.sapir-lp .ty-h1 .elementor-heading-title{font-size:clamp(2rem,3.4vw,3.3rem);line-height:1.08;margin-bottom:.7rem}
+body.sapir-lp .ty-lead{font-size:clamp(1.05rem,1.35vw,1.25rem);margin-bottom:.8rem;max-width:30ch}
+body.sapir-lp .ty-mail{font-size:clamp(.95rem,1.1vw,1.05rem)}
+body.sapir-lp .ty-phone-wrap{padding:0}
+body.sapir-lp .ty-phone{width:clamp(200px,17vw,250px);border-radius:38px;padding:8px}
+body.sapir-lp .ty-ph-scr{border-radius:30px;padding:10px 10px 16px;gap:7px;font-size:.85em}
+body.sapir-lp .ty-ph-mail.dim{display:none}
+body.sapir-lp .ty-stop{grid-column:1/-1;background:#fff;border-radius:36px;padding:clamp(22px,3.4vw,44px) clamp(18px,4vw,60px) clamp(26px,3.6vw,48px);box-shadow:0 30px 60px -36px rgba(53,22,47,.45);border:3px solid #e8384f;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative}
+body.sapir-lp .ty-meter{width:min(560px,100%);margin:0 auto clamp(14px,2.4vh,24px)}
+body.sapir-lp .ty-meter-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.95rem;color:#35162f;margin-bottom:8px}
+body.sapir-lp .ty-meter-top span{font-family:var(--num);font-size:1.4rem;color:#e8384f}
+body.sapir-lp .ty-bar{height:16px;border-radius:99px;background:#f6edf1;overflow:hidden;box-shadow:inset 0 0 0 2px #eadde3}
+body.sapir-lp .ty-bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,#e8384f 0 12px,#f0566b 12px 24px);background-size:34px 100%;animation:ty_fill 1.6s .4s cubic-bezier(.2,.9,.2,1) forwards,ty_stripe 1s linear infinite}
+@keyframes ty_fill{to{width:50%}}
+@keyframes ty_stripe{to{background-position:-34px 0}}
+body.sapir-lp .ty-meter-steps{display:flex;justify-content:space-between;margin-top:8px;font-size:.85rem;font-weight:700}
+body.sapir-lp .ty-meter-steps .ok{color:#35162f}
+body.sapir-lp .ty-meter-steps .ok:before{content:"✓ ";color:#e8384f}
+body.sapir-lp .ty-meter-steps .next{color:#e8384f;animation:ty_blink 1.4s ease-in-out infinite}
+@keyframes ty_blink{50%{opacity:.35}}
+body.sapir-lp .ty-stop-k{font-family:var(--head);font-weight:700;color:#e8384f;font-size:clamp(3.4rem,8vw,6.4rem);line-height:.95;margin:0;letter-spacing:-.03em;animation:ty_pulse 2.4s ease-in-out infinite}
+@keyframes ty_pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+body.sapir-lp .ty-stop-s{font-family:var(--head);font-weight:700;color:#e8384f;font-size:clamp(1.35rem,2.6vw,2.2rem);margin:.2rem 0 .8rem;line-height:1.15}
+body.sapir-lp .ty-stop .ty-wait-h{font-size:clamp(1.9rem,3.6vw,3.3rem);max-width:22ch;margin:0 auto}
+body.sapir-lp .ty-stop .ty-cta{margin-top:clamp(18px,3vh,30px);width:auto}
+@media (max-width:820px){
+ body.sapir-lp .ty-hero-txt{order:1}
+ body.sapir-lp .ty-stop{order:2;border-radius:28px}
+ body.sapir-lp .ty-phone-wrap{order:3}
+ body.sapir-lp .ty-phone{width:min(230px,62vw)}
+ body.sapir-lp .ty-logo .logo{width:62px;margin-bottom:10px}
+ body.sapir-lp .ty-h1,body.sapir-lp .ty-h1 .elementor-heading-title{font-size:min(7.4vw,34px)}
+ body.sapir-lp .ty-h1::first-line,body.sapir-lp .ty-h1 .elementor-heading-title::first-line{font-size:min(12vw,56px)}
+}
+@media (prefers-reduced-motion:reduce){body.sapir-lp .ty-stop-k,body.sapir-lp .ty-meter-steps .next{animation:none}body.sapir-lp .ty-bar i{animation:none;width:50%}}
+body.sapir-lp .ty-bar{display:flex;direction:rtl}
+body.sapir-lp .ty-stop .ty-wait-h{margin:0 auto!important}
+body.sapir-lp .ty-h1{max-width:none!important;width:100%}
+@media (max-width:820px){body.sapir-lp .ty-h1,body.sapir-lp .ty-h1 .elementor-heading-title{font-size:min(7vw,32px)}body.sapir-lp .ty-stop .ty-cta{margin-top:20px}}
