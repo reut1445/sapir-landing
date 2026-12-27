@@ -312,3 +312,10 @@ body.sapir-lp .ty-bar{display:flex;direction:rtl}
 body.sapir-lp .ty-stop .ty-wait-h{margin:0 auto!important}
 body.sapir-lp .ty-h1{max-width:none!important;width:100%}
 @media (max-width:820px){body.sapir-lp .ty-h1,body.sapir-lp .ty-h1 .elementor-heading-title{font-size:min(7vw,32px)}body.sapir-lp .ty-stop .ty-cta{margin-top:20px}}
+@media (max-width:820px){
+ body.sapir-lp .ty-card{text-align:center;display:flex;flex-direction:column;align-items:center}
+ body.sapir-lp .ty-card img{margin-inline:auto;width:130px!important}
+ body.sapir-lp .ty-card .ty-n{inset-inline-start:50%;inset-inline-end:auto;transform:translateX(50%)}
+ body.sapir-lp .ty-card p,body.sapir-lp .ty-card .elementor-widget-text-editor{text-align:center;width:100%}
+ body.sapir-lp .ty-card .elementor-widget-image{width:100%;text-align:center}
+}
