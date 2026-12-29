@@ -1515,7 +1515,7 @@ html,body{overflow-x:clip!important}
     <h3>הדרכת וידאו מקיפה!</h3>
     <p class="x-body"><b>הנפיחות היא רק השלב הראשון</b><br>הכנתי הדרכה מקיפה של שעה שבה אני מראה לך את המסלול לשמירה על החיטוב, הפחתת הבולמוסים ויציאה ממעגל הדיאטות</p>
     <p class="x-k">מה תלמדי בהדרכה הזו:</p>
-    <ol class="x-learn"><li>מה באמת מחזיר אותך למעגל הדיאטות והבולמוסים, גם אחרי שכבר הצלחת לרדת במשקל. תביני סוף סוף למה הבולמוס הוא לא הרגע שבו נשברת.</li><li>למה עוד חוקים ועוד צמצום רק משאירים אותך באותו מקום. התובנה האחת שעשתה אצלי שינוי של 180 מעלות, ומה המחקרים אומרים על זה.</li><li>איך אכילת שוקולד ושתיית מילקשייק יכולות לעזור לך לרדת במשקל - נשמע מעט מוזר אני יודעת, אבל מה שאני מראה בהדרכה הזו מגובה במחקרים בדיוק על זה.</li><li>איך יוצרים דרך שמחזיקה גם כשהחיים לחוצים. גם כשאין זמן להכין הכול מראש, גם אחרי יום שאכלת בו אחרת ממה שתכננת, וגם בערב של הצפה רגשית.</li></ol>
+    <ol class="x-learn"><li>מה באמת מחזיר אותך למעגל הדיאטות והבולמוסים, גם אחרי שכבר הצלחת לרדת במשקל. תביני סוף סוף למה הבולמוס הוא לא הרגע שבו נשברת.</li><li>למה עוד חוקים ועוד צמצום רק משאירים אותך באותו מקום. התובנה האחת שעשתה אצלי שינוי של 180 מעלות, ומה המחקרים אומרים על זה.</li><li>איך לשלב שוקולד בתזונה ועדיין לרדת במשקל - נשמע מעט מוזר אני יודעת, אבל מה שאני מראה בהדרכה הזו מגובה במחקרים בדיוק על זה.</li><li>איך יוצרים דרך שמחזיקה גם כשהחיים לחוצים. גם כשאין זמן להכין הכול מראש, גם אחרי יום שאכלת בו אחרת ממה שתכננת, וגם בערב של הצפה רגשית.</li></ol>
     <p class="x-body"><b>הבונוס הזה הוא זמני רק לנרשמות בימים הקרובים!</b></p>
     <p class="x-val">שווי ההדרכה: 349 ₪</p>
    </div>
@@ -1744,9 +1744,17 @@ if(hasG)addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 ;(function(){const b=document.querySelector('.n12c b');if(!b)return;let n=1;b.textContent='1';setTimeout(function t(){n++;b.textContent=n;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');if(n<12)setTimeout(t,n>8?150:85)},1300)})();
 ;(function(){const st=document.querySelector('.hst'),cs=[...document.querySelectorAll('.ocard')];if(!st||!cs.length)return;
-const MX=document.body.classList.contains('mix');if(MX&&innerWidth>820){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
+const MX=document.body.classList.contains('mix');if(MX&&innerWidth<=820){const q=[...document.querySelectorAll('.hqi')];if(q.length){cs.splice(6).forEach(c=>c.remove());cs.forEach((c,i)=>{const f=q[(i+1)%q.length],m=f.querySelector('mark'),n=f.querySelector('figcaption');c.classList.add('ob');c.innerHTML='<p>'+m.textContent.replace(/^[,\s]+/,'')+'</p><small>'+n.textContent.split('·')[0].trim()+'</small>'})}}if(MX&&innerWidth>820){const par=cs[0].parentNode;cs.slice().forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');par.appendChild(d);cs.push(d)})}
 const N=cs.length,half=Math.ceil(N/2),T=MX?22000:28000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
 function frame(now){const W=st.clientWidth,H=st.clientHeight,cw=cs[0].offsetWidth,mob=W<820;
+ if(MX&&mob){const SL=[[-1,.44],[1,.58],[-1,.70],[1,.48]],G=2300,L=4600,tt=red?0:now-t0;
+  cs.forEach((c,i)=>{const bw=c.offsetWidth,n=cs.length,cyc=G*n;let a=(tt-i*G)%cyc;if(a<0)a+=cyc;
+   const [sd,yf]=SL[i%4],xm=Math.min(W*.25,W/2-bw/2-8)*sd,ss=t=>t*t*(3-2*t);
+   const pin=a<L?Math.min(1,a/550):0,pout=a<L?Math.max(0,(a-(L-500))/500):1,e=ss(pin)*(1-ss(pout));
+   const dx=(1-ss(pin))*-sd*40;
+   c.style.top=(yf*100)+'%';c.style.transform=`translate3d(${(xm+dx).toFixed(1)}px,${(8*(1-ss(pin))).toFixed(1)}px,0) scale(${(.85+.15*ss(pin)).toFixed(3)}) rotate(${(sd*-2).toFixed(1)}deg)`;
+   c.style.opacity=(red?(i<2?1:0):e).toFixed(3);c.style.zIndex=i});
+  if(!red)requestAnimationFrame(frame);return}
  const Rx=W/2-cw*(mob?.52:.35),Ry=H*(mob?.3:.32);
  cs.forEach((c,i)=>{const side=i%2?1:-1,k=Math.floor(i/2);let p=((red?0:(now-t0)/T)+k/half)%1;
   const th=p*Math.PI*.5*1.05,sx=Math.sin(th);
